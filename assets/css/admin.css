@@ -1,0 +1,2425 @@
+/* Codersly ERP Free Admin UI */
+.hrmh-wrap {
+    max-width: 1180px;
+}
+
+.hrmh-wrap h1 {
+    margin: 0 0 18px;
+    font-size: 24px;
+    font-weight: 650;
+    color: #1d2327;
+}
+
+.hrmh-tabs.nav-tab-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.hrmh-tabs .nav-tab {
+    float: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    color: #1d2327;
+    line-height: 1.2;
+}
+
+.hrmh-tabs .nav-tab:hover,
+.hrmh-tabs .nav-tab:focus {
+    background: #f6f7f7;
+    color: #1d2327;
+}
+
+.hrmh-tabs .nav-tab-active,
+.hrmh-tabs .nav-tab-active:hover,
+.hrmh-tabs .nav-tab-active:focus {
+    background: #f0f6fc;
+    border-color: #2271b1;
+    color: #0a4b78;
+    box-shadow: inset 0 -2px 0 #2271b1;
+}
+
+.hrmh-sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    row-gap: 12px;
+    margin: 14px 0 24px;
+}
+
+.hrmh-sub-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 13px;
+    border: 1px solid #c3c4c7;
+    border-radius: 9px;
+    background: #fff;
+    color: #2271b1;
+    text-decoration: none;
+    line-height: 1.2;
+}
+
+.hrmh-sub-tab:hover,
+.hrmh-sub-tab:focus {
+    background: #f6f7f7;
+    color: #135e96;
+}
+
+.hrmh-sub-tab.is-active {
+    background: #f0f6fc;
+    border-color: #2271b1;
+    color: #0a4b78;
+    box-shadow: inset 0 -2px 0 #2271b1;
+}
+
+/* Pro tabs are orange. The Pro label is hidden until hover/focus. */
+.hrmh-is-pro-tab,
+.hrmh-tabs .hrmh-is-pro-tab,
+.hrmh-sub-tabs .hrmh-is-pro-tab {
+    position: relative;
+    border-color: #fdba74 !important;
+    background: #fff7ed !important;
+    color: #9a3412 !important;
+}
+
+.hrmh-is-pro-tab:hover,
+.hrmh-is-pro-tab:focus,
+.hrmh-tabs .hrmh-is-pro-tab:hover,
+.hrmh-tabs .hrmh-is-pro-tab:focus,
+.hrmh-sub-tabs .hrmh-is-pro-tab:hover,
+.hrmh-sub-tabs .hrmh-is-pro-tab:focus {
+    border-color: #f97316 !important;
+    background: #ffedd5 !important;
+    color: #7c2d12 !important;
+}
+
+.hrmh-is-pro-tab.nav-tab-active,
+.hrmh-is-pro-tab.is-active {
+    border-color: #f97316 !important;
+    background: #ffedd5 !important;
+    color: #7c2d12 !important;
+    box-shadow: inset 0 -2px 0 #f97316 !important;
+}
+
+.hrmh-is-pro-tab[data-pro-label]:hover::after,
+.hrmh-is-pro-tab[data-pro-label]:focus::after,
+.hrmh-is-pro-tab[data-pro-label]:focus-visible::after {
+    content: attr(data-pro-label);
+    display: inline-flex;
+    align-items: center;
+    margin-left: 7px;
+    padding: 1px 7px;
+    border: 1px solid #ea580c;
+    border-radius: 999px;
+    background: #f97316;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.hrmh-card-grid,
+.hrmh-placeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.hrmh-card,
+.hrmh-panel,
+.hrmh-pro-placeholder,
+.hrmh-placeholder-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.045);
+}
+
+.hrmh-card,
+.hrmh-pro-placeholder,
+.hrmh-placeholder-card {
+    padding: 18px;
+}
+
+.hrmh-panel {
+    max-width: 820px;
+    margin: 18px 0 24px;
+    padding: 22px;
+}
+
+.hrmh-card h3,
+.hrmh-panel h3,
+.hrmh-pro-placeholder h2 {
+    margin-top: 0;
+}
+
+.hrmh-muted {
+    color: #646970;
+}
+
+.hrmh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.hrmh-panel__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* Professional vertical forms: one field per row. */
+.hrmh-form-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    max-width: 760px !important;
+    margin: 16px 0 6px !important;
+}
+
+.hrmh-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    margin: 0 !important;
+}
+
+.hrmh-field label,
+.hrmh-field > span {
+    display: block !important;
+    margin: 0 !important;
+    color: #1d2327;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.hrmh-field input,
+.hrmh-field select,
+.hrmh-field textarea {
+    display: block !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    min-height: 40px;
+    margin: 0 !important;
+    padding: 8px 12px;
+    border: 1px solid #c3c4c7;
+    border-radius: 9px;
+    background: #fff;
+    box-sizing: border-box !important;
+    font-weight: 400;
+}
+
+.hrmh-field textarea {
+    min-height: 96px;
+}
+
+.hrmh-field input:focus,
+.hrmh-field select:focus,
+.hrmh-field textarea:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.hrmh-panel .submit {
+    margin: 18px 0 0;
+    padding: 0;
+}
+
+.hrmh-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.hrmh-search input[type="search"] {
+    min-width: min(100%, 360px);
+    min-height: 38px;
+    border-radius: 8px;
+}
+
+.hrmh-table td,
+.hrmh-table th {
+    vertical-align: middle;
+}
+
+.hrmh-delete-link {
+    color: #b32d2e !important;
+    border-color: #b32d2e !important;
+}
+
+/* Orange Pro placeholder cards. */
+.hrmh-pro-placeholder {
+    margin-top: 24px;
+    border-color: #fdba74 !important;
+    background: linear-gradient(180deg, #fff 0%, #fff7ed 100%) !important;
+}
+
+.hrmh-pro-placeholder__badge {
+    display: inline-flex;
+    margin-bottom: 10px;
+    padding: 4px 11px;
+    border: 1px solid #ea580c !important;
+    border-radius: 999px;
+    background: #f97316 !important;
+    color: #fff !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.hrmh-pro-placeholder h2 {
+    color: #7c2d12;
+}
+
+.hrmh-placeholder-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    border-color: #fdba74 !important;
+    background: #fff7ed !important;
+}
+
+.hrmh-placeholder-card:hover,
+.hrmh-placeholder-card:focus-within {
+    border-color: #f97316 !important;
+    box-shadow: 0 2px 10px rgba(249, 115, 22, 0.12);
+}
+
+.hrmh-placeholder-card[data-pro-label]:hover::after,
+.hrmh-placeholder-card[data-pro-label]:focus-within::after {
+    content: attr(data-pro-label);
+    display: inline-flex;
+    padding: 2px 8px;
+    border: 1px solid #ea580c;
+    border-radius: 999px;
+    background: #f97316;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hrmh-pro-placeholder .button-primary {
+    background: #f97316;
+    border-color: #ea580c;
+}
+
+.hrmh-pro-placeholder .button-primary:hover,
+.hrmh-pro-placeholder .button-primary:focus {
+    background: #ea580c;
+    border-color: #c2410c;
+}
+
+.hrmh-pro-placeholder .button:not(.button-primary) {
+    border-color: #fb923c;
+    color: #9a3412;
+}
+
+.hrmh-pro-placeholder .button:not(.button-primary):hover,
+.hrmh-pro-placeholder .button:not(.button-primary):focus {
+    border-color: #f97316;
+    color: #7c2d12;
+    background: #ffedd5;
+}
+
+@media (max-width: 782px) {
+    .hrmh-panel,
+    .hrmh-form-grid,
+    .hrmh-field,
+    .hrmh-field input,
+    .hrmh-field select,
+    .hrmh-field textarea {
+        max-width: 100% !important;
+    }
+
+    .hrmh-panel__header,
+    .hrmh-search {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hrmh-tabs.nav-tab-wrapper,
+    .hrmh-sub-tabs {
+        gap: 9px;
+    }
+}
+
+
+/* Compact HRM/CRM tabs after removing Help tabs. Keep Pro badge from overlapping labels. */
+.hrmh-tabs.nav-tab-wrapper {
+    gap: 8px;
+    row-gap: 8px;
+}
+.hrmh-tabs .nav-tab {
+    min-height: 32px;
+    padding: 6px 12px;
+    gap: 8px;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+.hrmh-tabs .hrmh-is-pro-tab {
+    min-width: max-content;
+    padding-right: 12px;
+}
+.hrmh-is-pro-tab[data-pro-label]:hover::after,
+.hrmh-is-pro-tab[data-pro-label]:focus::after,
+.hrmh-is-pro-tab[data-pro-label]:focus-visible::after {
+    position: static;
+    flex: 0 0 auto;
+    margin-left: 8px;
+    transform: none;
+    white-space: nowrap;
+}
+
+/* Fixed-height Pro tab hover badge: keep the badge out of normal flow so hover never changes tab height. */
+.hrmh-tabs .nav-tab,
+.hrmh-sub-tab {
+    box-sizing: border-box;
+    align-items: center;
+}
+.hrmh-tabs .nav-tab.hrmh-is-pro-tab,
+.hrmh-sub-tab.hrmh-is-pro-tab {
+    position: relative !important;
+    min-height: 32px !important;
+    height: auto !important;
+    padding-right: 38px !important;
+    line-height: 1.2 !important;
+    overflow: visible !important;
+}
+.hrmh-sub-tab.hrmh-is-pro-tab {
+    min-height: 30px !important;
+    padding-right: 38px !important;
+}
+.hrmh-is-pro-tab[data-pro-label]::after {
+    content: attr(data-pro-label);
+    position: absolute !important;
+    top: 50% !important;
+    right: 8px !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 16px !important;
+    min-height: 16px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    border: 1px solid #ea580c !important;
+    border-radius: 999px !important;
+    background: #f97316 !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 16px !important;
+    white-space: nowrap !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-sizing: border-box !important;
+}
+.hrmh-is-pro-tab[data-pro-label]:hover::after,
+.hrmh-is-pro-tab[data-pro-label]:focus::after,
+.hrmh-is-pro-tab[data-pro-label]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Final Pro badge placement: reserve badge space beside the label so it never overlaps text and never changes tab height. */
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label],
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label],
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 5px 12px !important;
+    line-height: 1.15 !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label] {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 4px 10px !important;
+}
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]::after {
+    content: attr(data-pro-label) !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 24px !important;
+    height: 15px !important;
+    min-height: 15px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    border: 1px solid #ea580c !important;
+    border-radius: 999px !important;
+    background: #f97316 !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 15px !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:focus::after,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:focus-visible::after {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* v1.2.11 final tab fix: keep HRM/CRM/Accounting tabs slim, single-line, and unlocked Pro tabs normal. */
+.hrmh-wrap .hrmh-tabs.nav-tab-wrapper {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 16px !important;
+}
+.hrmh-wrap .hrmh-tabs .nav-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 4px 9px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-tabs .nav-tab:not(.hrmh-is-pro-tab)::after {
+    display: none !important;
+    content: none !important;
+}
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label] {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 4px 38px 4px 9px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]::after {
+    position: absolute !important;
+    top: 50% !important;
+    right: 7px !important;
+    transform: translateY(-50%) !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    line-height: 14px !important;
+    min-width: 22px !important;
+    padding: 0 5px !important;
+    font-size: 9px !important;
+}
+.hrmh-pro-unlocked {
+    border-color: #16a34a !important;
+    background: #f0fdf4 !important;
+}
+
+
+/* v1.2.12 Pro tab hover expansion: normal tabs stay compact; hover grows to the right and reveals Pro without changing height. */
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label],
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label],
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label] {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    min-width: max-content !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 4px 10px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    transition: padding-right .16s ease, background-color .16s ease, border-color .16s ease !important;
+}
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label] {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 4px 10px !important;
+}
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]:hover,
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]:focus,
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]:focus-visible,
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label]:hover,
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label]:focus,
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label]:focus-visible,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:hover,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:focus,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:focus-visible {
+    padding-right: 39px !important;
+}
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]::after,
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label]::after,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]::after {
+    content: attr(data-pro-label) !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: 8px !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 22px !important;
+    width: auto !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    border: 1px solid #ea580c !important;
+    border-radius: 999px !important;
+    background: #f97316 !important;
+    color: #fff !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    line-height: 14px !important;
+    white-space: nowrap !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]:focus::after,
+.hrmh-wrap .hrmh-tabs .nav-tab.hrmh-is-pro-tab[data-pro-label]:focus-visible::after,
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label]:focus::after,
+.hrmh-wrap .hrmh-sub-tab.hrmh-is-pro-tab[data-pro-label]:focus-visible::after,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:focus::after,
+.hrmh-wrap .hrmh-is-pro-tab[data-pro-label]:focus-visible::after {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* v1.0.1 table/action restore: compact readable employee table, search/export/delete-all toolbar. */
+.hrmh-table-panel {
+    max-width: 100% !important;
+    overflow: visible !important;
+}
+.hrmh-table-wrap {
+    width: 100%;
+    overflow-x: visible;
+}
+.hrmh-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+}
+.hrmh-table th {
+    font-weight: 700 !important;
+    color: #1d2327;
+    background: #f6f7f7;
+}
+.hrmh-table th,
+.hrmh-table td {
+    padding: 7px 8px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    vertical-align: top !important;
+}
+.hrmh-table-employees th:nth-child(1),
+.hrmh-table-employees td:nth-child(1) { width: 27%; }
+.hrmh-table-employees th:nth-child(2),
+.hrmh-table-employees td:nth-child(2) { width: 25%; }
+.hrmh-table-employees th:nth-child(3),
+.hrmh-table-employees td:nth-child(3) { width: 22%; }
+.hrmh-table-employees th:nth-child(4),
+.hrmh-table-employees td:nth-child(4) { width: 14%; }
+.hrmh-table-employees th:nth-child(5),
+.hrmh-table-employees td:nth-child(5) { width: 12%; }
+.hrmh-actions-col,
+.hrmh-row-actions {
+    width: 112px !important;
+    min-width: 112px !important;
+    text-align: right;
+    white-space: nowrap !important;
+}
+.hrmh-row-actions .button {
+    margin: 0 0 4px 4px !important;
+    padding: 0 6px !important;
+    min-height: 26px !important;
+    line-height: 24px !important;
+    font-size: 12px !important;
+}
+.hrmh-delete-link,
+.hrmh-delete-all-link {
+    color: #8a2424 !important;
+    border-color: #c3c4c7 !important;
+    background: #fff !important;
+}
+.hrmh-delete-link:hover,
+.hrmh-delete-all-link:hover {
+    color: #b32d2e !important;
+    border-color: #b32d2e !important;
+}
+.hrmh-table-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.hrmh-table-search {
+    margin: 8px 0 12px !important;
+}
+.hrmh-table-search input[type="search"] {
+    width: 280px;
+    max-width: 100%;
+}
+.hrmh-pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+@media (max-width: 960px) {
+    .hrmh-table-wrap { overflow-x: auto; }
+    .hrmh-table { min-width: 760px; }
+}
+
+
+/* Add Employee page: form with right-side CV import panel. */
+.hrmh-add-employee-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    gap: 18px;
+    align-items: start;
+    max-width: 1180px;
+}
+
+.hrmh-add-employee-layout .hrmh-panel {
+    max-width: none;
+}
+
+.hrmh-add-employee-side .hrmh-cv-import-panel {
+    position: sticky;
+    top: 46px;
+}
+
+.hrmh-cv-import-panel .button-secondary {
+    width: 100%;
+    justify-content: center;
+}
+
+.hrmh-cv-help {
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+@media (max-width: 960px) {
+    .hrmh-add-employee-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hrmh-add-employee-side .hrmh-cv-import-panel {
+        position: static;
+    }
+}
+
+
+/* v1.0.1 admin space optimization: hidden add forms, slim tables, live search. */
+.hrmh-is-hidden { display: none !important; }
+.hrmh-record-form-panel { max-width: 100% !important; margin: 10px 0 14px !important; padding: 14px !important; border-color: #c3c4c7; }
+.hrmh-record-form-panel h3 { margin-bottom: 8px !important; }
+.hrmh-record-form-panel .hrmh-form-grid, .hrmh-cv-import-panel .hrmh-form-grid { gap: 10px !important; margin-top: 8px !important; }
+.hrmh-panel__header { margin-bottom: 8px !important; }
+.hrmh-panel__header h3 { margin: 0 !important; font-size: 15px !important; line-height: 1.2 !important; }
+.hrmh-table th { padding: 4px 6px !important; line-height: 1.12 !important; font-size: 12px !important; vertical-align: middle !important; }
+.hrmh-table td { padding: 5px 6px !important; line-height: 1.25 !important; font-size: 12px !important; }
+.hrmh-table-search { margin: 6px 0 8px !important; }
+.hrmh-table-search input[type="search"] { min-height: 30px !important; width: min(100%, 300px) !important; font-size: 12px !important; }
+.hrmh-table-actions .button, .hrmh-row-actions .button { min-height: 24px !important; line-height: 22px !important; padding: 0 7px !important; font-size: 12px !important; }
+.hrmh-cv-status { margin-top: 8px; font-size: 12px; line-height: 1.35; }
+.hrmh-cv-status.is-success { color: #008a20; }
+.hrmh-cv-status.is-error { color: #b32d2e; }
+
+
+/* v1.0.1 toolbar refinement: search + Add/Export left, Delete All isolated right. */
+.hrmh-table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 6px 0 10px !important;
+}
+.hrmh-table-toolbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.hrmh-table-toolbar-danger {
+    margin-left: auto;
+    display: flex;
+    justify-content: flex-end;
+}
+.hrmh-table-search {
+    margin: 0 !important;
+    display: inline-flex;
+    align-items: center;
+}
+.hrmh-table-search input[type="search"] {
+    min-height: 28px !important;
+    width: min(100%, 260px) !important;
+    font-size: 12px !important;
+}
+.hrmh-table th {
+    padding: 3px 6px !important;
+    line-height: 1.05 !important;
+    font-size: 12px !important;
+}
+.hrmh-table td {
+    padding: 4px 6px !important;
+    line-height: 1.22 !important;
+}
+@media (max-width: 782px) {
+    .hrmh-table-toolbar { align-items: stretch; flex-direction: column; }
+    .hrmh-table-toolbar-danger { margin-left: 0; justify-content: flex-start; }
+}
+
+/* v1.0.1 CV import refresh: cleaner preview-only reader UI. */
+.hrmh-cv-import-panel {
+    max-width: 980px !important;
+    border: 1px solid #dcdcde !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04) !important;
+}
+.hrmh-cv-hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.hrmh-cv-hero h3 {
+    margin: 0 0 4px !important;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+}
+.hrmh-cv-hero .hrmh-muted {
+    margin: 0 !important;
+    max-width: 720px;
+}
+.hrmh-cv-hero-icon {
+    width: 42px !important;
+    height: 42px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 24px !important;
+    line-height: 42px !important;
+    flex: 0 0 auto;
+}
+.hrmh-cv-dropzone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 760px;
+    padding: 16px;
+    border: 1px dashed #94a3b8;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.hrmh-cv-dropzone:hover,
+.hrmh-cv-dropzone:focus-within {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+.hrmh-cv-dropzone strong {
+    display: block;
+    color: #1d2327;
+    font-size: 14px;
+}
+.hrmh-cv-dropzone span:not(.dashicons) {
+    display: block;
+    margin-top: 2px;
+    color: #646970;
+    font-size: 12px;
+}
+.hrmh-cv-dropzone input[type="file"] {
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin-left: auto;
+    width: auto !important;
+}
+.hrmh-cv-upload-icon {
+    width: 34px !important;
+    height: 34px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 20px !important;
+    line-height: 34px !important;
+    flex: 0 0 auto;
+}
+.hrmh-cv-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+.hrmh-cv-actions .hrmh-read-cv-button {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px !important;
+    padding: 2px 14px !important;
+    font-weight: 600;
+}
+.hrmh-cv-actions .dashicons {
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 16px !important;
+    line-height: 16px !important;
+}
+.hrmh-cv-secure-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #3c434a;
+    font-size: 12px;
+}
+.hrmh-cv-status {
+    display: block;
+    max-width: 760px;
+    margin-top: 10px !important;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #f6f7f7;
+    color: #50575e;
+}
+.hrmh-cv-status:empty {
+    display: none;
+}
+.hrmh-cv-status.is-ready {
+    display: block;
+    background: #f0f6fc;
+    color: #135e96;
+}
+.hrmh-cv-status.is-loading {
+    display: block;
+    background: #fff8e5;
+    color: #8a4b00;
+}
+.hrmh-cv-status.is-success {
+    display: block;
+    background: #edfaef;
+    color: #008a20;
+}
+.hrmh-cv-status.is-error {
+    display: block;
+    background: #fcf0f1;
+    color: #b32d2e;
+}
+.hrmh-cv-preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 760px;
+    margin-top: 10px;
+}
+.hrmh-cv-preview-list[hidden] {
+    display: none !important;
+}
+.hrmh-cv-chip {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+    max-width: 100%;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #1e1b4b;
+    font-size: 12px;
+    line-height: 1.25;
+}
+.hrmh-cv-format-notes {
+    display: grid;
+    gap: 4px;
+    max-width: 760px;
+    margin-top: 12px;
+    color: #646970;
+    font-size: 12px;
+}
+.hrmh-spin {
+    animation: hrmh-spin 1s linear infinite;
+}
+@keyframes hrmh-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@media (max-width: 782px) {
+    .hrmh-cv-dropzone {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .hrmh-cv-dropzone input[type="file"] {
+        margin-left: 0;
+        width: 100% !important;
+    }
+}
+
+/* employee table column balance: keep Status/Action readable. */
+.hrmh-table-employees {
+    table-layout: fixed !important;
+}
+.hrmh-table-employees th:nth-child(1),
+.hrmh-table-employees td:nth-child(1) { width: 13% !important; }
+.hrmh-table-employees th:nth-child(2),
+.hrmh-table-employees td:nth-child(2) { width: 16% !important; }
+.hrmh-table-employees th:nth-child(3),
+.hrmh-table-employees td:nth-child(3) { width: 17% !important; }
+.hrmh-table-employees th:nth-child(4),
+.hrmh-table-employees td:nth-child(4) { width: 22% !important; }
+.hrmh-table-employees th:nth-child(5),
+.hrmh-table-employees td:nth-child(5) { width: 17% !important; }
+.hrmh-table-employees th:nth-child(6),
+.hrmh-table-employees td:nth-child(6) { width: 7% !important; }
+.hrmh-table-employees th:nth-child(7),
+.hrmh-table-employees td:nth-child(7),
+.hrmh-table-employees .hrmh-actions-col,
+.hrmh-table-employees .hrmh-row-actions {
+    width: 8% !important;
+    min-width: 86px !important;
+}
+.hrmh-table-employees th:nth-child(1),
+.hrmh-table-employees td:nth-child(1),
+.hrmh-table-employees th:nth-child(6),
+.hrmh-table-employees td:nth-child(6),
+.hrmh-table-employees th:nth-child(7),
+.hrmh-table-employees td:nth-child(7) {
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+    white-space: nowrap !important;
+}
+.hrmh-table-employees .hrmh-row-actions {
+    text-align: left !important;
+}
+.hrmh-table-employees .hrmh-row-actions .button {
+    margin: 0 4px 4px 0 !important;
+}
+@media (max-width: 1180px) {
+    .hrmh-table-wrap { overflow-x: auto !important; }
+    .hrmh-table-employees { min-width: 960px !important; }
+}
+
+/* employee table re-balance: narrower address, wrap long text cleanly. */
+.hrmh-table-employees {
+    table-layout: fixed !important;
+}
+.hrmh-table-employees th,
+.hrmh-table-employees td {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    hyphens: auto;
+}
+.hrmh-table-employees th:nth-child(1),
+.hrmh-table-employees td:nth-child(1) { width: 11% !important; }
+.hrmh-table-employees th:nth-child(2),
+.hrmh-table-employees td:nth-child(2) { width: 14% !important; }
+.hrmh-table-employees th:nth-child(3),
+.hrmh-table-employees td:nth-child(3) { width: 15% !important; }
+.hrmh-table-employees th:nth-child(4),
+.hrmh-table-employees td:nth-child(4) { width: 17% !important; }
+.hrmh-table-employees th:nth-child(5),
+.hrmh-table-employees td:nth-child(5) { width: 20% !important; }
+.hrmh-table-employees th:nth-child(6),
+.hrmh-table-employees td:nth-child(6) { width: 8% !important; }
+.hrmh-table-employees th:nth-child(7),
+.hrmh-table-employees td:nth-child(7),
+.hrmh-table-employees .hrmh-actions-col,
+.hrmh-table-employees .hrmh-row-actions {
+    width: 15% !important;
+    min-width: 118px !important;
+}
+.hrmh-table-employees th:nth-child(6),
+.hrmh-table-employees td:nth-child(6),
+.hrmh-table-employees th:nth-child(7),
+.hrmh-table-employees td:nth-child(7),
+.hrmh-table-employees .hrmh-row-actions {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+}
+.hrmh-table-employees .hrmh-row-actions {
+    text-align: left !important;
+}
+@media (max-width: 1180px) {
+    .hrmh-table-wrap { overflow-x: auto !important; }
+    .hrmh-table-employees { min-width: 920px !important; }
+}
+
+/* employee table spacing: keep Employee ID from touching the next column and use the full row width. */
+.hrmh-wrap .hrmh-table-employees {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+.hrmh-wrap .hrmh-table-employees th,
+.hrmh-wrap .hrmh-table-employees td {
+    box-sizing: border-box !important;
+    padding: 9px 11px !important;
+    vertical-align: top !important;
+    line-height: 1.35 !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(1),
+.hrmh-wrap .hrmh-table-employees td:nth-child(1) {
+    width: 14% !important;
+    min-width: 140px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(2),
+.hrmh-wrap .hrmh-table-employees td:nth-child(2) {
+    width: 14% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(3),
+.hrmh-wrap .hrmh-table-employees td:nth-child(3) {
+    width: 15% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(4),
+.hrmh-wrap .hrmh-table-employees td:nth-child(4) {
+    width: 14% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(5),
+.hrmh-wrap .hrmh-table-employees td:nth-child(5) {
+    width: 22% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(6),
+.hrmh-wrap .hrmh-table-employees td:nth-child(6) {
+    width: 8% !important;
+    min-width: 76px !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(7),
+.hrmh-wrap .hrmh-table-employees td:nth-child(7),
+.hrmh-wrap .hrmh-table-employees .hrmh-actions-col,
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions {
+    width: 13% !important;
+    min-width: 126px !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+}
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions .button {
+    margin: 0 6px 6px 0 !important;
+}
+@media (max-width: 1180px) {
+    .hrmh-wrap .hrmh-table-wrap { overflow-x: auto !important; }
+    .hrmh-wrap .hrmh-table-employees { min-width: 1020px !important; }
+}
+
+
+/* v1.0.3 code-only feature icons and WooCommerce Pro holder cards. */
+.hrmh-card.has-card-icon {
+    position: relative;
+    padding-left: 62px;
+    min-height: 96px;
+}
+.hrmh-card-icon {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    background: #f0f6fc;
+    color: #2271b1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 32px;
+}
+@media (max-width: 782px) {
+    .hrmh-card.has-card-icon { padding-left: 18px; padding-top: 58px; }
+    .hrmh-card-icon { top: 16px; }
+}
+
+/* v1.0.3 refresh: dashboard active/pro badge and direct module link. */
+.hrmh-card-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    padding: 2px 8px;
+    margin: 0 0 8px;
+    border-radius: 999px;
+    background: #f0f6fc;
+    color: #0a4b78;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.hrmh-card.has-card-icon .hrmh-actions {
+    margin-top: 12px;
+}
+
+/* WooCommerce Free placeholder: clean tabbed holder UI. */
+.hrmh-woocommerce-placeholder-panel {
+    margin-top: 14px;
+    padding: 22px;
+    border-left: 4px solid #2271b1;
+}
+
+.hrmh-woocommerce-placeholder-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 8px;
+}
+
+.hrmh-woocommerce-placeholder-head h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.hrmh-woocommerce-placeholder-head .hrmh-muted {
+    margin: 0;
+}
+
+.hrmh-woocommerce-placeholder-head .hrmh-card-badge {
+    margin-left: auto;
+    flex: 0 0 auto;
+}
+
+.hrmh-woocommerce-placeholder-panel .hrmh-card-grid {
+    margin-top: 18px;
+}
+
+.hrmh-woocommerce-placeholder-panel .hrmh-actions {
+    margin: 18px 0 0;
+}
+
+/* v1.0.3 WooCommerce placeholder layout patch: prevent header icon overlap and show six overview cards in a 3-column grid. */
+.hrmh-woocommerce-placeholder-panel {
+    max-width: none;
+    width: auto;
+}
+
+.hrmh-woocommerce-placeholder-head {
+    position: relative;
+    align-items: center;
+}
+
+.hrmh-woocommerce-placeholder-head .hrmh-card-icon {
+    position: static;
+    left: auto;
+    top: auto;
+    flex: 0 0 32px;
+    margin: 0;
+}
+
+.hrmh-woocommerce-placeholder-panel .hrmh-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hrmh-woocommerce-placeholder-panel .hrmh-card {
+    min-width: 0;
+}
+
+@media (max-width: 1240px) {
+    .hrmh-woocommerce-placeholder-panel .hrmh-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 782px) {
+    .hrmh-woocommerce-placeholder-panel .hrmh-card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* v1.0.3 module icon polish: page headings and feature cards. */
+.hrmh-page-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hrmh-page-title-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 12px;
+    background: #f0f6fc;
+    color: #2271b1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    line-height: 34px;
+}
+
+.hrmh-tab-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    font-size: 15px;
+    line-height: 16px;
+}
+
+.hrmh-card.has-card-icon h3 {
+    margin-top: 0;
+}
+
+.hrmh-placeholder-card.has-placeholder-icon {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.hrmh-placeholder-card-icon {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 8px;
+    background: #f0f6fc;
+    color: #2271b1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    line-height: 24px;
+}
+.hrmh-placeholder-card.has-placeholder-icon strong {
+    line-height: 1.25;
+}
+
+/* v1.0.4 UI refinement: short accounting tabs, polished reports, and upgrade page. */
+.hrmh-wrap .toplevel_page_codersly-erp-accounting .hrmh-tabs.nav-tab-wrapper,
+.hrmh-wrap .hrmh-tabs.nav-tab-wrapper {
+    scrollbar-width: thin;
+}
+.hrmh-section-hero,
+.hrmh-upgrade-hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 14px 0 18px;
+    padding: 18px 20px;
+    border: 1px solid #dcdcde;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #f6f7f7 100%);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.hrmh-section-hero > .dashicons {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f0f6fc;
+    color: #2271b1;
+    font-size: 23px;
+    line-height: 42px;
+}
+.hrmh-section-hero h2,
+.hrmh-upgrade-hero h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    line-height: 1.25;
+}
+.hrmh-section-hero p,
+.hrmh-upgrade-hero p {
+    margin: 0;
+    max-width: 860px;
+}
+.hrmh-reports-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f6fc 100%);
+    border-color: #b8d7f0;
+}
+.hrmh-feature-panel {
+    margin: 18px 0;
+    padding: 18px;
+    border: 1px solid #dcdcde;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.hrmh-feature-panel.is-pro {
+    border-color: #fdba74;
+    background: #fff7ed;
+}
+.hrmh-feature-panel h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+.hrmh-feature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+}
+.hrmh-feature-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 12px;
+    background: #f6f7f7;
+}
+.hrmh-feature-badge {
+    min-width: 44px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+.hrmh-feature-badge.is-free {
+    background: #ecfdf5;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+.hrmh-feature-badge.is-pro {
+    background: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fb923c;
+}
+.hrmh-upgrade-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+.hrmh-clean-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.hrmh-clean-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0 0 10px;
+    color: #1d2327;
+    line-height: 1.4;
+}
+.hrmh-clean-list .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: #2271b1;
+}
+.hrmh-feature-panel.is-pro .hrmh-clean-list .dashicons {
+    color: #f97316;
+}
+.hrmh-upgrade-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.hrmh-upgrade-card {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+}
+.hrmh-upgrade-card .dashicons {
+    color: #f97316;
+    font-size: 22px;
+    width: 24px;
+    height: 24px;
+}
+.hrmh-upgrade-card p {
+    margin: 5px 0 0;
+    color: #7c2d12;
+    font-size: 12px;
+    line-height: 1.35;
+}
+@media (max-width: 782px) {
+    .hrmh-section-hero,
+    .hrmh-upgrade-hero {
+        flex-direction: column;
+    }
+    .hrmh-upgrade-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* v1.0.4 final dashboard/reports/upgrade card polish requested by user.
+   Keep Pro tabs orange, but make Pro placeholder blocks white with orange border only. */
+.hrmh-wrap .hrmh-card-grid,
+.hrmh-wrap .hrmh-placeholder-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+}
+
+.hrmh-wrap .hrmh-card {
+    position: relative !important;
+    min-height: 118px !important;
+    padding: 18px !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    border: 1px solid #dcdcde !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,.045) !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-card.has-card-icon {
+    padding-left: 72px !important;
+}
+.hrmh-wrap .hrmh-card-icon {
+    position: absolute !important;
+    top: 18px !important;
+    left: 18px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    background: #f0f6fc !important;
+    color: #2271b1 !important;
+    font-size: 21px !important;
+    line-height: 38px !important;
+}
+.hrmh-wrap .hrmh-card h3 {
+    margin: 0 0 7px !important;
+    color: #1d2327 !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+}
+.hrmh-wrap .hrmh-card p {
+    margin-top: 0 !important;
+    color: #50575e !important;
+    line-height: 1.45 !important;
+}
+.hrmh-wrap .hrmh-card .hrmh-actions {
+    margin-top: 12px !important;
+}
+.hrmh-wrap .hrmh-card-badge {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 18px !important;
+    padding: 2px 8px !important;
+    border: 1px solid #ea580c !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    color: #ea580c !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+/* Pro placeholder wrapper: no large orange background. */
+.hrmh-wrap .hrmh-pro-placeholder,
+.hrmh-wrap .hrmh-upgrade-hero.hrmh-pro-placeholder,
+.hrmh-wrap .hrmh-feature-panel.is-pro {
+    background: #fff !important;
+    border: 1px solid #f97316 !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,.045) !important;
+}
+.hrmh-wrap .hrmh-pro-placeholder h2,
+.hrmh-wrap .hrmh-feature-panel.is-pro h3 {
+    color: #1d2327 !important;
+}
+.hrmh-wrap .hrmh-pro-placeholder__badge,
+.hrmh-wrap .hrmh-feature-badge.is-pro {
+    background: #fff !important;
+    color: #ea580c !important;
+    border-color: #ea580c !important;
+}
+
+/* Pro placeholder feature cards: icon left, text right, Pro badge on the far right on hover. */
+.hrmh-wrap .hrmh-placeholder-card,
+.hrmh-wrap .hrmh-placeholder-card.has-placeholder-icon,
+.hrmh-wrap .hrmh-upgrade-card {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    align-items: start !important;
+    justify-content: initial !important;
+    gap: 12px !important;
+    min-height: 70px !important;
+    padding: 16px 58px 16px 16px !important;
+    border: 1px solid #f97316 !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    color: #1d2327 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04) !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-placeholder-card:hover,
+.hrmh-wrap .hrmh-placeholder-card:focus-within,
+.hrmh-wrap .hrmh-upgrade-card:hover,
+.hrmh-wrap .hrmh-upgrade-card:focus-within {
+    background: #fff !important;
+    border-color: #ea580c !important;
+    box-shadow: 0 2px 9px rgba(234,88,12,.11) !important;
+}
+.hrmh-wrap .hrmh-placeholder-card-icon,
+.hrmh-wrap .hrmh-upgrade-card .dashicons {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 11px !important;
+    background: #fff7ed !important;
+    color: #ea580c !important;
+    font-size: 20px !important;
+    line-height: 36px !important;
+    grid-column: 1 !important;
+}
+.hrmh-wrap .hrmh-placeholder-card strong,
+.hrmh-wrap .hrmh-upgrade-card strong {
+    display: block !important;
+    margin: 0 0 4px !important;
+    color: #1d2327 !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    grid-column: 2 !important;
+}
+.hrmh-wrap .hrmh-upgrade-card > div,
+.hrmh-wrap .hrmh-placeholder-card > div {
+    min-width: 0 !important;
+    grid-column: 2 !important;
+}
+.hrmh-wrap .hrmh-upgrade-card p,
+.hrmh-wrap .hrmh-placeholder-card p {
+    margin: 4px 0 0 !important;
+    color: #50575e !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+.hrmh-wrap .hrmh-placeholder-card[data-pro-label]::after,
+.hrmh-wrap .hrmh-placeholder-card[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-placeholder-card[data-pro-label]:focus-within::after,
+.hrmh-wrap .hrmh-upgrade-card[data-pro-label]::after,
+.hrmh-wrap .hrmh-upgrade-card[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-upgrade-card[data-pro-label]:focus-within::after {
+    content: attr(data-pro-label) !important;
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 18px !important;
+    padding: 2px 8px !important;
+    border: 1px solid #ea580c !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    color: #ea580c !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: none !important;
+    pointer-events: none !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-placeholder-card[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-placeholder-card[data-pro-label]:focus-within::after,
+.hrmh-wrap .hrmh-upgrade-card[data-pro-label]:hover::after,
+.hrmh-wrap .hrmh-upgrade-card[data-pro-label]:focus-within::after {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Reports / Upgrade lists: clean white cards with colored border accents only. */
+.hrmh-wrap .hrmh-feature-row {
+    background: #fff !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 12px !important;
+}
+.hrmh-wrap .hrmh-feature-row:has(.hrmh-feature-badge.is-pro) {
+    border-color: #fdba74 !important;
+}
+.hrmh-wrap .hrmh-reports-hero,
+.hrmh-wrap .hrmh-section-hero,
+.hrmh-wrap .hrmh-upgrade-hero {
+    background: #fff !important;
+}
+
+@media (max-width: 1100px) {
+    .hrmh-wrap .hrmh-card-grid,
+    .hrmh-wrap .hrmh-placeholder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 680px) {
+    .hrmh-wrap .hrmh-card-grid,
+    .hrmh-wrap .hrmh-placeholder-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .hrmh-wrap .hrmh-card.has-card-icon {
+        padding-left: 18px !important;
+        padding-top: 68px !important;
+    }
+}
+
+/* v1.0.4 final consistency pass: dashboard/report/upgrade card alignment and Pro badge spacing. */
+.hrmh-wrap .hrmh-card:has(.hrmh-card-badge) {
+    border-color: #fdba74 !important;
+    padding-right: 86px !important;
+}
+.hrmh-wrap .hrmh-card.has-card-icon:has(.hrmh-card-badge) {
+    padding-left: 72px !important;
+    padding-right: 86px !important;
+}
+.hrmh-wrap .hrmh-feature-panel {
+    background: #fff !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 14px !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04) !important;
+}
+.hrmh-wrap .hrmh-feature-panel.is-pro {
+    border-color: #fdba74 !important;
+}
+.hrmh-wrap .hrmh-upgrade-grid .hrmh-placeholder-card,
+.hrmh-wrap .hrmh-placeholder-grid .hrmh-placeholder-card {
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+}
+@media (max-width: 680px) {
+    .hrmh-wrap .hrmh-card:has(.hrmh-card-badge),
+    .hrmh-wrap .hrmh-card.has-card-icon:has(.hrmh-card-badge) {
+        padding-right: 18px !important;
+    }
+    .hrmh-wrap .hrmh-card-badge {
+        top: 12px !important;
+        right: 12px !important;
+    }
+}
+
+/* v1.0.4 card layout fix: Reports and Upgrade Pro pages must render all features as cards. */
+.hrmh-wrap .hrmh-report-card-grid,
+.hrmh-wrap .hrmh-upgrade-card-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+    margin: 18px 0 24px !important;
+}
+.hrmh-wrap .hrmh-report-card,
+.hrmh-wrap .hrmh-upgrade-feature-card {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    gap: 13px !important;
+    min-height: 118px !important;
+    padding: 18px !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 14px !important;
+    background: #fff !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,.045) !important;
+    box-sizing: border-box !important;
+}
+.hrmh-wrap .hrmh-report-card.is-pro,
+.hrmh-wrap .hrmh-upgrade-feature-card.is-pro {
+    border-color: #f97316 !important;
+    background: #fff !important;
+}
+.hrmh-wrap .hrmh-report-card-icon,
+.hrmh-wrap .hrmh-upgrade-feature-card-icon {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    background: #f0f6fc !important;
+    color: #2271b1 !important;
+    font-size: 22px !important;
+    line-height: 42px !important;
+}
+.hrmh-wrap .is-pro .hrmh-report-card-icon,
+.hrmh-wrap .is-pro .hrmh-upgrade-feature-card-icon {
+    background: #fff7ed !important;
+    color: #ea580c !important;
+}
+.hrmh-wrap .hrmh-report-card h3,
+.hrmh-wrap .hrmh-upgrade-feature-card h3 {
+    margin: 0 0 6px !important;
+    padding-right: 42px !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+    color: #1d2327 !important;
+}
+.hrmh-wrap .hrmh-report-card p,
+.hrmh-wrap .hrmh-upgrade-feature-card p {
+    margin: 0 !important;
+    color: #50575e !important;
+    line-height: 1.45 !important;
+}
+.hrmh-wrap .hrmh-report-card-badge,
+.hrmh-wrap .hrmh-upgrade-feature-card-badge {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 18px !important;
+    padding: 2px 8px !important;
+    border: 1px solid #ea580c !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    color: #ea580c !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+}
+.hrmh-wrap .hrmh-section-title {
+    margin: 24px 0 12px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #1d2327 !important;
+}
+.hrmh-wrap .hrmh-report-card .hrmh-actions,
+.hrmh-wrap .hrmh-upgrade-feature-card .hrmh-actions {
+    margin-top: 12px !important;
+}
+@media (max-width: 1100px) {
+    .hrmh-wrap .hrmh-report-card-grid,
+    .hrmh-wrap .hrmh-upgrade-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 680px) {
+    .hrmh-wrap .hrmh-report-card-grid,
+    .hrmh-wrap .hrmh-upgrade-card-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .hrmh-wrap .hrmh-report-card,
+    .hrmh-wrap .hrmh-upgrade-feature-card {
+        grid-template-columns: 38px minmax(0, 1fr) !important;
+    }
+}
+
+/* CRM Follow-up AJAX status */
+.hrmh-wrap .hrmh-ajax-status {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    background: #fff;
+    color: #1d2327;
+    font-weight: 600;
+}
+.hrmh-wrap .hrmh-ajax-status.is-loading {
+    border-color: #72aee6;
+    background: #f0f6fc;
+    color: #135e96;
+}
+.hrmh-wrap .hrmh-ajax-status.is-success {
+    border-color: #00a32a;
+    background: #edfaef;
+    color: #008a20;
+}
+.hrmh-wrap .hrmh-ajax-status.is-error {
+    border-color: #d63638;
+    background: #fcf0f1;
+    color: #b32d2e;
+}
+
+/* v1.0.4 employee table width polish: reduce job column and reserve enough space for Status/Action buttons. */
+.hrmh-wrap .hrmh-table-wrap {
+    width: 100% !important;
+    overflow-x: auto !important;
+}
+.hrmh-wrap .hrmh-table-employees {
+    table-layout: fixed !important;
+    width: 100% !important;
+    min-width: 1080px !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(1),
+.hrmh-wrap .hrmh-table-employees td:nth-child(1) {
+    width: 13% !important;
+    min-width: 118px !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(2),
+.hrmh-wrap .hrmh-table-employees td:nth-child(2) {
+    width: 14% !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(3),
+.hrmh-wrap .hrmh-table-employees td:nth-child(3) {
+    width: 15% !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(4),
+.hrmh-wrap .hrmh-table-employees td:nth-child(4) {
+    width: 14% !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(5),
+.hrmh-wrap .hrmh-table-employees td:nth-child(5) {
+    width: 15% !important;
+    max-width: 170px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(6),
+.hrmh-wrap .hrmh-table-employees td:nth-child(6) {
+    width: 8% !important;
+    min-width: 74px !important;
+    white-space: nowrap !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(7),
+.hrmh-wrap .hrmh-table-employees td:nth-child(7),
+.hrmh-wrap .hrmh-table-employees .hrmh-actions-col,
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions {
+    width: 21% !important;
+    min-width: 205px !important;
+    white-space: nowrap !important;
+    text-align: left !important;
+}
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions {
+    display: table-cell !important;
+    padding-right: 8px !important;
+}
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions .button {
+    display: inline-block !important;
+    margin: 0 5px 5px 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+
+/* v1.0.4 final employee table header polish: keep Department / Designation on one line. */
+.hrmh-wrap .hrmh-table-employees th:nth-child(5) {
+    width: 18% !important;
+    min-width: 190px !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+.hrmh-wrap .hrmh-table-employees td:nth-child(5) {
+    width: 18% !important;
+    max-width: 190px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(7),
+.hrmh-wrap .hrmh-table-employees td:nth-child(7),
+.hrmh-wrap .hrmh-table-employees .hrmh-actions-col,
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions {
+    width: 18% !important;
+    min-width: 205px !important;
+}
+.hrmh-wrap .hrmh-table-employees {
+    min-width: 1120px !important;
+}
+
+/* v1.0.4 employee list final fit: no bottom scrollbar, readable Department / Designation, compact actions. */
+.hrmh-wrap .hrmh-table-wrap,
+.hrmh-wrap .hrmh-panel .hrmh-table-wrap {
+    overflow-x: visible !important;
+}
+.hrmh-wrap .hrmh-table-employees {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+}
+.hrmh-wrap .hrmh-table-employees th,
+.hrmh-wrap .hrmh-table-employees td {
+    box-sizing: border-box !important;
+    padding: 9px 10px !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(1),
+.hrmh-wrap .hrmh-table-employees td:nth-child(1) {
+    width: 13% !important;
+    min-width: 0 !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(2),
+.hrmh-wrap .hrmh-table-employees td:nth-child(2) {
+    width: 14% !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(3),
+.hrmh-wrap .hrmh-table-employees td:nth-child(3) {
+    width: 15% !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(4),
+.hrmh-wrap .hrmh-table-employees td:nth-child(4) {
+    width: 19% !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(5),
+.hrmh-wrap .hrmh-table-employees td:nth-child(5) {
+    width: 18% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(5) {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+}
+.hrmh-wrap .hrmh-table-employees td:nth-child(5) {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(6),
+.hrmh-wrap .hrmh-table-employees td:nth-child(6) {
+    width: 7% !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(7),
+.hrmh-wrap .hrmh-table-employees td:nth-child(7),
+.hrmh-wrap .hrmh-table-employees .hrmh-actions-col,
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions {
+    width: 14% !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+}
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions .button {
+    margin: 0 4px 4px 0 !important;
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+}
+@media (max-width: 1180px) {
+    .hrmh-wrap .hrmh-table-wrap { overflow-x: visible !important; }
+    .hrmh-wrap .hrmh-table-employees { min-width: 0 !important; }
+}
+
+/* v1.0.4 employee table breathing space: use more available width and reduce inner side squeeze. */
+.hrmh-wrap {
+    max-width: none !important;
+    margin-right: 18px !important;
+}
+.hrmh-wrap .hrmh-table-panel {
+    max-width: none !important;
+    width: auto !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+.hrmh-wrap .hrmh-table-panel .hrmh-table-wrap {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+.hrmh-wrap .hrmh-table-employees th,
+.hrmh-wrap .hrmh-table-employees td {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+.hrmh-wrap .hrmh-table-employees th:nth-child(4),
+.hrmh-wrap .hrmh-table-employees td:nth-child(4) { width: 20% !important; }
+.hrmh-wrap .hrmh-table-employees th:nth-child(7),
+.hrmh-wrap .hrmh-table-employees td:nth-child(7),
+.hrmh-wrap .hrmh-table-employees .hrmh-actions-col,
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions { width: 13% !important; }
+.hrmh-wrap .hrmh-table-employees .hrmh-row-actions .button {
+    margin-right: 3px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+}
+
+/* v1.0.4 Reports unlocked state: when Pro license is active, report/upgrade cards should not look locked. */
+.hrmh-wrap .hrmh-report-card.is-unlocked,
+.hrmh-wrap .hrmh-upgrade-feature-card.is-unlocked {
+    border-color: #dcdcde !important;
+    background: #fff !important;
+}
+.hrmh-wrap .is-unlocked .hrmh-report-card-icon,
+.hrmh-wrap .is-unlocked .hrmh-upgrade-feature-card-icon {
+    background: #edf7ed !important;
+    color: #008a20 !important;
+}
+.hrmh-wrap .hrmh-report-card-badge.is-unlocked,
+.hrmh-wrap .hrmh-upgrade-feature-card-badge.is-unlocked {
+    border-color: #00a32a !important;
+    color: #008a20 !important;
+    background: #fff !important;
+}
+
+
+/* v1.0.4 unlocked state for generic cards used in Accounting summary and other Pro-aware card grids. */
+.hrmh-wrap .hrmh-card.is-unlocked {
+    border-color: #dcdcde !important;
+    background: #fff !important;
+}
+.hrmh-wrap .hrmh-card.is-unlocked .hrmh-card-icon {
+    background: #edf7ed !important;
+    color: #008a20 !important;
+}
+.hrmh-wrap .hrmh-card-badge.is-unlocked {
+    border-color: #00a32a !important;
+    color: #008a20 !important;
+    background: #fff !important;
+}
+.hrmh-wrap .hrmh-card.is-pro {
+    border-color: #f97316 !important;
+    background: #fff !important;
+}
+
+
+/* v1.0.7 clean checkbox UI for extended admin forms. */
+.hrmh-field.hrmh-field-checkbox {
+    gap: 8px !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    color: #1d2327 !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card:hover {
+    border-color: #8c8f94 !important;
+    background: #f6f7f7 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card input[type="checkbox"] {
+    display: inline-block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    max-height: 18px !important;
+    margin: 1px 0 0 !important;
+    padding: 0 !important;
+    border: 1px solid #8c8f94 !important;
+    border-radius: 3px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card input[type="checkbox"]:checked {
+    border-color: #2271b1 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card input[type="checkbox"]:focus {
+    outline: 2px solid transparent !important;
+    box-shadow: 0 0 0 1px #2271b1 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card-text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card-text strong {
+    display: block !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #1d2327 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card-text small {
+    display: block !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #50575e !important;
+    line-height: 1.45 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-field-help {
+    margin-top: 0 !important;
+}
+
+/* v1.0.8 employee form compact layout and reliable checkbox UI. */
+#hrmh-form-employees {
+    max-width: 820px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#hrmh-form-employees h3 {
+    text-align: center !important;
+}
+#hrmh-form-employees .hrmh-form-grid {
+    max-width: 620px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#hrmh-form-employees .hrmh-field {
+    max-width: 620px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#hrmh-form-employees .hrmh-field input:not([type="checkbox"]):not([type="hidden"]),
+#hrmh-form-employees .hrmh-field select,
+#hrmh-form-employees .hrmh-field textarea {
+    max-width: 620px !important;
+    width: 100% !important;
+    min-height: 38px !important;
+    border-radius: 8px !important;
+}
+#hrmh-form-employees .submit {
+    max-width: 620px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: left !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-field-label {
+    display: block !important;
+    margin: 0 0 6px !important;
+    font-weight: 700 !important;
+    color: #1d2327 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-line,
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: auto !important;
+    max-width: 620px !important;
+    min-height: 20px !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    color: #1d2327 !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-line:hover,
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card:hover {
+    border-color: #2271b1 !important;
+    background: #f6f7f7 !important;
+}
+.hrmh-field.hrmh-field-checkbox input[type="checkbox"].hrmh-native-checkbox,
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-line input[type="checkbox"],
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-card input[type="checkbox"] {
+    display: inline-block !important;
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    max-height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #8c8f94 !important;
+    border-radius: 3px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+}
+.hrmh-field.hrmh-field-checkbox .hrmh-checkbox-line span {
+    display: inline-block !important;
+    font-size: 13px !important;
+    color: #1d2327 !important;
+}
+
+/* v1.0.9 employee user checkbox + compact centered employee form final fix. */
+#hrmh-form-employees.hrmh-record-form-panel {
+    max-width: 700px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 22px !important;
+}
+#hrmh-form-employees .hrmh-form-grid,
+#hrmh-form-employees .hrmh-field,
+#hrmh-form-employees .submit {
+    max-width: 520px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+#hrmh-form-employees .hrmh-field input:not([type="checkbox"]):not([type="hidden"]),
+#hrmh-form-employees .hrmh-field select,
+#hrmh-form-employees .hrmh-field textarea {
+    max-width: 520px !important;
+    width: 100% !important;
+    min-height: 38px !important;
+    padding: 8px 11px !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    max-width: 520px !important;
+    width: 100% !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox .hrmh-field-label {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 2px !important;
+    padding: 0 !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #1d2327 !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox .hrmh-checkbox-line {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1d2327 !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    user-select: none !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox .hrmh-checkbox-line:hover {
+    border-color: #2271b1 !important;
+    background: #f6f7f7 !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox .hrmh-checkbox-line span {
+    display: inline-block !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: #1d2327 !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox input[type="checkbox"].hrmh-native-checkbox {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    max-height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1.5px solid #64748b !important;
+    border-radius: 4px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    overflow: hidden !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox input[type="checkbox"].hrmh-native-checkbox:checked {
+    border-color: #2563eb !important;
+    background: #2563eb !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox input[type="checkbox"].hrmh-native-checkbox:checked::before {
+    content: "✓" !important;
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 17px !important;
+    text-align: center !important;
+    margin: 0 !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox input[type="checkbox"].hrmh-native-checkbox:focus {
+    outline: 2px solid transparent !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, .25) !important;
+}
+#hrmh-form-employees .hrmh-field.hrmh-field-checkbox .hrmh-field-help {
+    max-width: 520px !important;
+    margin-top: 0 !important;
+    color: #64748b !important;
+}
+@media (max-width: 782px) {
+    #hrmh-form-employees.hrmh-record-form-panel,
+    #hrmh-form-employees .hrmh-form-grid,
+    #hrmh-form-employees .hrmh-field,
+    #hrmh-form-employees .submit {
+        max-width: 100% !important;
+    }
+}

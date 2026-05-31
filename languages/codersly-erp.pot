@@ -1,0 +1,565 @@
+# Copyright (C) 2026 Codersly
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Codersly ERP 1.0.5\n"
+"Report-Msgid-Bugs-To: https://codersly.com\n"
+"POT-Creation-Date: 2026-05-07 19:15+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Codersly ERP build script\n"
+"X-Domain: codersly-erp\n"
+
+
+
+#: includes/Admin/AdminMenu.php:890 includes/Admin/AdminMenu.php:894
+msgid "Holiday"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:889 includes/Admin/AdminMenu.php:893
+msgid "Holiday Name"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:880
+msgid "Holidays"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1077
+msgid "Import / Export"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:573 includes/Admin/AdminMenu.php:580
+msgid "Import CSV"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:726
+msgid "Import CV"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:824
+msgid "Import CV Data"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:952
+msgid "Import Contacts"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:801
+msgid "Imported"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:992
+msgid "In Progress"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:801 includes/Admin/AdminMenu.php:1040
+msgid "Inactive"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:49
+msgid "Integrations"
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:118 includes/Admin/Form_Handler.php:837
+msgid "Invalid collection."
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:199
+msgid "Invalid delete all request."
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:236
+msgid "Invalid export request."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1019 includes/Placeholders/Feature_Map.php:41
+msgid "Inventory"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:28
+msgid "Job openings, candidates, question sets, interviews, offer letters, and hiring pipeline."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:798
+msgid "Joining Date"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1037
+msgid "Journal Entry"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:609 includes/Admin/AdminMenu.php:881
+msgid "Leave"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:880 includes/Admin/AdminMenu.php:897
+msgid "Leave Entitlements"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:677
+msgid "Leave Report"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:223 includes/Admin/AdminMenu.php:711
+msgid "Leave Requests"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:906
+msgid "Leave Type"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1048
+msgid "Ledger"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:738 includes/Admin/AdminMenu.php:739
+msgid "Manager"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:746 includes/Admin/AdminMenu.php:750 includes/Admin/AdminMenu.php:751
+msgid "Message"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:863 includes/Admin/AdminMenu.php:980 includes/Admin/AdminMenu.php:981 includes/Admin/AdminMenu.php:1040 includes/Admin/AdminMenu.php:1041
+msgid "Name"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:386
+msgid "Next"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:865
+msgid "No employees found."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:321
+msgid "No matching records found."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:310
+msgid "No records found yet."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:951 includes/Admin/AdminMenu.php:967 includes/Admin/AdminMenu.php:968 includes/Admin/AdminMenu.php:980 includes/Admin/AdminMenu.php:992
+msgid "Notes"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:44
+msgid "Notification Automation"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:967 includes/Admin/AdminMenu.php:992
+msgid "Open"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:732 includes/Placeholders/Feature_Map.php:33
+msgid "Org Chart"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:33
+msgid "Organization chart, department tree, and reporting manager hierarchy."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:607 includes/Admin/AdminMenu.php:919
+msgid "Overview"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:992 includes/Admin/AdminMenu.php:993
+msgid "Owner"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:844
+msgid "PDF text extraction uses a built-in compressed-stream reader without server shell commands."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:834
+msgid "PDF, DOC, DOCX, RTF, TXT, or CSV. Max 8MB."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:384
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1037
+msgid "Payment"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:610 includes/Placeholders/Feature_Map.php:25
+msgid "Payroll"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:230
+msgid "Payroll Summary"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:227
+msgid "Payroll, Attendance, Assets, Recruitment, Documents, Training, Portal, Approvals, Performance, and advanced reports."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:750 includes/Admin/AdminMenu.php:906
+msgid "Pending"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:608 includes/Admin/AdminMenu.php:734
+msgid "People"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:224
+msgid "People and contacts in CRM."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:616 includes/Placeholders/Feature_Map.php:31
+msgid "Performance"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:230
+msgid "Performance Summary"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:794 includes/Admin/AdminMenu.php:959 includes/Admin/AdminMenu.php:960 includes/Admin/AdminMenu.php:980 includes/Admin/AdminMenu.php:981 includes/Admin/AdminMenu.php:1030 includes/Admin/AdminMenu.php:1031 includes/Admin/AdminMenu.php:1033
+msgid "Phone"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:781
+msgid "Phone / Email"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:122
+msgid "Please choose a CSV file to import."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:124
+msgid "Please choose a CV file to import."
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:333
+msgid "Please choose a CV file."
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:349
+msgid "Please upload a valid PDF, DOC, DOCX, RTF, TXT, or CSV file up to 8MB."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:880
+msgid "Policies"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:886 includes/Admin/AdminMenu.php:899
+msgid "Policy"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:885 includes/Admin/AdminMenu.php:898
+msgid "Policy Name"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:839
+msgid "Preview only - file auto-deletes after reading."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:381
+msgid "Previous"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1040 includes/Admin/AdminMenu.php:1041
+msgid "Price"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:151 includes/Admin/AdminMenu.php:178 includes/Placeholders/Placeholder_Renderer.php:54
+msgid "Pro"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:227
+msgid "Pro Feature Highlights"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:652
+msgid "Pro feature unlocked"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1019 includes/Admin/AdminMenu.php:1053
+msgid "Products"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:750
+msgid "Profile Update"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1048
+msgid "Profit & Loss"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:30
+msgid "Programs, sessions, participants, certificates, feedback, and reports."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:746
+msgid "Published"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1019 includes/Placeholders/Feature_Map.php:42
+msgid "Purchase Orders"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:42
+msgid "Purchase orders, receipts, vendor bills, settings, and purchase reports."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:838
+msgid "Read & Fill Employee Form"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:825
+msgid "Read a CV into the Add Employee form for review. The file is never stored, and no employee is saved until you click Save."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:906
+msgid "Reason"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:126
+msgid "Record deleted from the active list."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:302
+msgid "Records"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:613 includes/Placeholders/Feature_Map.php:28
+msgid "Recruitment"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:230
+msgid "Recruitment Pipeline"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1019 includes/Placeholders/Feature_Map.php:40
+msgid "Reimbursements"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:750 includes/Admin/AdminMenu.php:906
+msgid "Rejected"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:618 includes/Admin/AdminMenu.php:919 includes/Admin/AdminMenu.php:1019
+msgid "Reports"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:750
+msgid "Request Type"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:727 includes/Admin/AdminMenu.php:880
+msgid "Requests"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:359
+msgid "Reset"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:25
+msgid "Salary structures, pay runs, payslips, loans, deductions, overtime, and payroll reports."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1037
+msgid "Sale"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:226
+msgid "Sales, expenses, payments, and journals."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:505
+msgid "Save"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:530
+msgid "Save Settings"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1053
+msgid "Saved customers."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:710
+msgid "Saved departments."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:709
+msgid "Saved employee records."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1053
+msgid "Saved products/services."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:120
+msgid "Saved successfully."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1053
+msgid "Saved transactions."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1053
+msgid "Saved vendors."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:863
+msgid "Search Results"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:858
+msgid "Search employees..."
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:174
+msgid "Security check failed."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:65 includes/Admin/AdminMenu.php:65 includes/Admin/AdminMenu.php:76 includes/Admin/AdminMenu.php:1019 includes/Admin/AdminMenu.php:1088
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:746 includes/Admin/AdminMenu.php:747 includes/Admin/AdminMenu.php:750 includes/Admin/AdminMenu.php:751 includes/Admin/AdminMenu.php:781 includes/Admin/AdminMenu.php:801 includes/Admin/AdminMenu.php:906 includes/Admin/AdminMenu.php:907
+msgid "Status"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:41
+msgid "Stock items, stock in/out, adjustments, low stock alerts, valuation, and reports."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1077
+msgid "System Info"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:993
+msgid "Task"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1009
+msgid "Task Report"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:992
+msgid "Task Title"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:935
+msgid "Task records."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:225 includes/Admin/AdminMenu.php:919 includes/Admin/AdminMenu.php:935
+msgid "Tasks"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1048
+msgid "Tax Report"
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:138
+msgid "This Employee ID is already used by another employee."
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:65
+msgid "This feature is available in Codersly ERP Pro."
+msgstr ""
+
+#: includes/Placeholders/Placeholder_Renderer.php:44
+msgid "This feature is available in Codersly ERP Pro. Upgrade to unlock Payroll, Attendance, Assets, Recruitment, Documents, Training, Employee Portal, Approval Workflows, Performance Management, and advanced reports."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:746 includes/Admin/AdminMenu.php:747 includes/Admin/AdminMenu.php:967 includes/Admin/AdminMenu.php:968 includes/Admin/AdminMenu.php:1037 includes/Admin/AdminMenu.php:1038
+msgid "Title"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:907
+msgid "To"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:906
+msgid "To Date"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:64 includes/Admin/AdminMenu.php:64 includes/Admin/AdminMenu.php:1076
+msgid "Tools"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:615 includes/Placeholders/Feature_Map.php:30
+msgid "Training"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:226 includes/Admin/AdminMenu.php:1019 includes/Admin/AdminMenu.php:1053
+msgid "Transactions"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1048
+msgid "Trial Balance"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:751 includes/Admin/AdminMenu.php:907 includes/Admin/AdminMenu.php:1037 includes/Admin/AdminMenu.php:1038
+msgid "Type"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:351
+msgid "Type to search..."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:505
+msgid "Update"
+msgstr ""
+
+#: includes/Placeholders/Placeholder_Renderer.php:63
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1077
+msgid "Use each module import/export area for CSV records."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1019
+msgid "Users"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1031
+msgid "Vendor"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1030
+msgid "Vendor Name"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1028 includes/Admin/AdminMenu.php:1053
+msgid "Vendors"
+msgstr ""
+
+#: includes/Placeholders/Placeholder_Renderer.php:66
+msgid "View Pro Features"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:959 includes/Admin/AdminMenu.php:960 includes/Admin/AdminMenu.php:1065
+msgid "Website"
+msgstr ""
+
+#: includes/Placeholders/Feature_Map.php:47
+msgid "White Label"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:1065
+msgid "Working Days"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:91
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/Admin/Form_Handler.php:62 includes/Admin/Form_Handler.php:165 includes/Admin/Form_Handler.php:192 includes/Admin/Form_Handler.php:229 includes/Admin/Form_Handler.php:285
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:652
+msgid "Your Codersly ERP Pro license is active. Please update Codersly ERP Pro if this module content does not appear."
+msgstr ""
