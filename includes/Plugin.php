@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Codersly_ERP\Admin\AdminMenu;
 use Codersly_ERP\Admin\Assets;
 use Codersly_ERP\Admin\Form_Handler;
+use Codersly_ERP\Roles;
 
 /**
  * Plugin bootstrap.
@@ -45,9 +46,14 @@ final class Plugin {
      * @return void
      */
     public function init() {
+        if ( get_option( 'codersly_erp_version' ) !== CODERSLY_ERP_VERSION || get_option( Database::SCHEMA_OPTION ) !== Database::SCHEMA_VERSION || ! Database::is_ready() ) {
+            self::upgrade();
+        }
+
         Assets::instance()->init();
         AdminMenu::instance()->init();
         Form_Handler::instance()->init();
+        Privacy::instance()->init();
 
         /**
          * Fires when Codersly ERP Free is loaded.
@@ -62,6 +68,21 @@ final class Plugin {
      * @return void
      */
     public static function activate() {
+        Roles::install();
+        Database::install();
+        Database::migrate_legacy_options( DataStore::collections() );
+        update_option( 'codersly_erp_version', CODERSLY_ERP_VERSION, false );
+    }
+
+    /**
+     * Run safe in-place upgrades when an active plugin is updated.
+     *
+     * @return void
+     */
+    private static function upgrade() {
+        Roles::install();
+        Database::install();
+        Database::migrate_legacy_options( DataStore::collections() );
         update_option( 'codersly_erp_version', CODERSLY_ERP_VERSION, false );
     }
 

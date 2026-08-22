@@ -42,7 +42,7 @@ final class Placeholder_Renderer {
             <p>
                 <?php
                 echo esc_html__(
-                    'This feature is available in Codersly ERP Pro. Upgrade to unlock Payroll, Attendance, Assets, Recruitment, Documents, Training, Employee Portal, Approval Workflows, Performance Management, and advanced reports.',
+                    'This is a Free placeholder for a Codersly ERP Pro capability. The premium execution engine, handlers, and assets are delivered only by the Pro add-on; they are not bundled in the Free plugin.',
                     'codersly-erp'
                 );
                 ?>

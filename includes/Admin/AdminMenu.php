@@ -70,6 +70,57 @@ final class AdminMenu {
         return 'dashicons-admin-generic';
     }
 
+    /**
+     * Find a dynamic top-level menu position immediately after another menu.
+     *
+     * No WordPress core position number is hard-coded here. The current admin
+     * menu is inspected at runtime and the midpoint between the target menu and
+     * the next registered numeric position is used. If the target menu is not
+     * available for the current user, null lets WordPress place Codersly ERP at
+     * the end of the visible menu instead of guessing a position.
+     *
+     * @param string $after_slug Menu slug to position after, for example upload.php.
+     * @return float|null
+     */
+    private function menu_position_after( $after_slug ) {
+        global $menu;
+
+        if ( ! is_array( $menu ) || empty( $menu ) ) {
+            return null;
+        }
+
+        $after_slug     = sanitize_key( str_replace( '.php', '', (string) $after_slug ) );
+        $target_position = null;
+        $positions       = [];
+
+        foreach ( $menu as $position => $item ) {
+            if ( ! is_numeric( $position ) || ! is_array( $item ) || empty( $item[2] ) ) {
+                continue;
+            }
+
+            $numeric_position = (float) $position;
+            $positions[]      = $numeric_position;
+
+            $item_slug = sanitize_key( str_replace( '.php', '', (string) $item[2] ) );
+            if ( $item_slug === $after_slug ) {
+                $target_position = $numeric_position;
+            }
+        }
+
+        if ( null === $target_position ) {
+            return null;
+        }
+
+        sort( $positions, SORT_NUMERIC );
+        foreach ( $positions as $position ) {
+            if ( $position > $target_position ) {
+                return $target_position + ( ( $position - $target_position ) / 2 );
+            }
+        }
+
+        return null;
+    }
+
 
     /**
      * Register admin menus. Free plugin does not register license menu.
@@ -77,21 +128,33 @@ final class AdminMenu {
      * @return void
      */
     public function register_menus() {
-        $capability = codersly_erp_capability();
+        $access        = codersly_erp_capability();
+        $menu_position = $this->menu_position_after( 'upload.php' );
+        $has_pro       = codersly_erp_has_active_pro();
 
-        add_menu_page( __( 'Codersly ERP', 'codersly-erp' ), __( 'Codersly ERP', 'codersly-erp' ), $capability, 'codersly-erp', [ $this, 'render_dashboard' ], $this->get_menu_icon(), 56 );
-        add_submenu_page( 'codersly-erp', __( 'Dashboard', 'codersly-erp' ), $this->menu_title( __( 'Dashboard', 'codersly-erp' ), 'dashicons-dashboard' ), $capability, 'codersly-erp', [ $this, 'render_dashboard' ] );
-        add_submenu_page( 'codersly-erp', __( 'HRM', 'codersly-erp' ), $this->menu_title( __( 'HRM', 'codersly-erp' ), 'dashicons-groups' ), $capability, 'codersly-erp-hrm', [ $this, 'render_hrm' ] );
-        add_submenu_page( 'codersly-erp', __( 'CRM', 'codersly-erp' ), $this->menu_title( __( 'CRM', 'codersly-erp' ), 'dashicons-businessperson' ), $capability, 'codersly-erp-crm', [ $this, 'render_crm' ] );
-        add_submenu_page( 'codersly-erp', __( 'Accounting', 'codersly-erp' ), $this->menu_title( __( 'Accounting', 'codersly-erp' ), 'dashicons-money-alt' ), $capability, 'codersly-erp-accounting', [ $this, 'render_accounting' ] );
-        add_submenu_page( 'codersly-erp', __( 'WooCommerce', 'codersly-erp' ), $this->menu_title( __( 'WooCommerce', 'codersly-erp' ), 'dashicons-cart' ), $capability, 'codersly-erp-woocommerce', [ $this, 'render_woocommerce' ] );
-        add_submenu_page( 'codersly-erp', __( 'Reports', 'codersly-erp' ), $this->menu_title( __( 'Reports', 'codersly-erp' ), 'dashicons-chart-bar' ), $capability, 'codersly-erp-reports', [ $this, 'render_reports' ] );
-        add_submenu_page( 'codersly-erp', __( 'Company', 'codersly-erp' ), $this->menu_title( __( 'Company', 'codersly-erp' ), 'dashicons-building' ), $capability, 'codersly-erp-company', [ $this, 'render_company' ] );
-        add_submenu_page( 'codersly-erp', __( 'Tools', 'codersly-erp' ), $this->menu_title( __( 'Tools', 'codersly-erp' ), 'dashicons-admin-tools' ), $capability, 'codersly-erp-tools', [ $this, 'render_tools' ] );
-        add_submenu_page( 'codersly-erp', __( 'Settings', 'codersly-erp' ), $this->menu_title( __( 'Settings', 'codersly-erp' ), 'dashicons-admin-settings' ), $capability, 'codersly-erp-settings', [ $this, 'render_settings' ] );
-        add_submenu_page( 'codersly-erp', __( 'Employee Requests', 'codersly-erp' ), $this->menu_title( __( 'Employee Requests', 'codersly-erp' ), 'dashicons-clipboard' ), $capability, 'codersly-erp-frontend-portal', [ $this, 'render_frontend_portal' ] );
-        if ( ! codersly_erp_has_active_pro() ) {
-            add_submenu_page( 'codersly-erp', __( 'Upgrade Pro', 'codersly-erp' ), $this->menu_title( __( 'Upgrade Pro', 'codersly-erp' ), 'dashicons-star-filled' ), $capability, 'codersly-erp-upgrade-pro', [ $this, 'render_upgrade_pro' ] );
+        add_menu_page( __( 'Codersly ERP', 'codersly-erp' ), __( 'Codersly ERP', 'codersly-erp' ), $access, 'codersly-erp', [ $this, 'render_dashboard' ], $this->get_menu_icon(), $menu_position );
+        add_submenu_page( 'codersly-erp', __( 'Dashboard', 'codersly-erp' ), $this->menu_title( __( 'Dashboard', 'codersly-erp' ) ), $access, 'codersly-erp', [ $this, 'render_dashboard' ] );
+
+        // HRM is intentionally one primary ERP area. Employee, leave, attendance,
+        // payroll, recruitment, assets, documents, training, performance and
+        // approvals live as tabs inside this page rather than separate sidebar rows.
+        add_submenu_page( 'codersly-erp', __( 'HRM', 'codersly-erp' ), $this->menu_title( __( 'HRM', 'codersly-erp' ) ), 'codersly_erp_manage_hrm', 'codersly-erp-hrm', [ $this, 'render_hrm' ] );
+
+        add_submenu_page( 'codersly-erp', __( 'CRM', 'codersly-erp' ), $this->menu_title( __( 'CRM', 'codersly-erp' ) ), 'codersly_erp_manage_crm', 'codersly-erp-crm', [ $this, 'render_crm' ] );
+        add_submenu_page( 'codersly-erp', __( 'Accounting', 'codersly-erp' ), $this->menu_title( __( 'Accounting', 'codersly-erp' ) ), 'codersly_erp_manage_accounting', 'codersly-erp-accounting', [ $this, 'render_accounting' ] );
+        add_submenu_page( 'codersly-erp', __( 'Inventory & Purchase', 'codersly-erp' ), $this->menu_title( __( 'Inventory & Purchase', 'codersly-erp' ) ), 'codersly_erp_manage_inventory', 'codersly-erp-inventory', [ $this, 'render_inventory' ] );
+
+        // WooCommerce stays visible in Free as a Pro placeholder. The actual sync
+        // implementation is supplied only by the Pro add-on.
+        add_submenu_page( 'codersly-erp', __( 'WooCommerce', 'codersly-erp' ), $this->menu_title( __( 'WooCommerce', 'codersly-erp' ) ), 'codersly_erp_manage_integrations', 'codersly-erp-woocommerce', [ $this, 'render_woocommerce' ] );
+
+        add_submenu_page( 'codersly-erp', __( 'Reports', 'codersly-erp' ), $this->menu_title( __( 'Reports', 'codersly-erp' ) ), 'codersly_erp_view_reports', 'codersly-erp-reports', [ $this, 'render_reports' ] );
+        add_submenu_page( 'codersly-erp', __( 'Company', 'codersly-erp' ), $this->menu_title( __( 'Company', 'codersly-erp' ) ), 'codersly_erp_manage_settings', 'codersly-erp-company', [ $this, 'render_company' ] );
+        add_submenu_page( 'codersly-erp', __( 'Tools', 'codersly-erp' ), $this->menu_title( __( 'Tools', 'codersly-erp' ) ), 'codersly_erp_manage_settings', 'codersly-erp-tools', [ $this, 'render_tools' ] );
+        add_submenu_page( 'codersly-erp', __( 'Settings', 'codersly-erp' ), $this->menu_title( __( 'Settings', 'codersly-erp' ) ), 'codersly_erp_manage_settings', 'codersly-erp-settings', [ $this, 'render_settings' ] );
+
+        if ( ! $has_pro ) {
+            add_submenu_page( 'codersly-erp', __( 'Upgrade Pro', 'codersly-erp' ), $this->menu_title( __( 'Upgrade Pro', 'codersly-erp' ) ), $access, 'codersly-erp-upgrade-pro', [ $this, 'render_upgrade_pro' ] );
         }
     }
 
@@ -132,7 +195,8 @@ final class AdminMenu {
      * @return void
      */
     private function page_start( $title, $icon = '' ) {
-        if ( ! current_user_can( codersly_erp_capability() ) ) {
+        $required_capability = codersly_erp_page_capability( codersly_erp_current_page() );
+        if ( ! codersly_erp_user_can( $required_capability ) ) {
             wp_die( esc_html__( 'You do not have permission to access this page.', 'codersly-erp' ) );
         }
         echo '<div class="wrap hrmh-wrap">';
@@ -170,15 +234,20 @@ final class AdminMenu {
             'saved'        => __( 'Saved successfully.', 'codersly-erp' ),
             'imported'        => __( 'CSV imported successfully.', 'codersly-erp' ),
             'missing-file'    => __( 'Please choose a CSV file to import.', 'codersly-erp' ),
-            'cv-read'         => __( 'CV data was read into the employee form. Review and save when ready.', 'codersly-erp' ),
-            'cv-missing-file' => __( 'Please choose a CV file to import.', 'codersly-erp' ),
-            'cv-upload-error' => __( 'CV import failed. Please upload a valid PDF, DOC, DOCX, RTF, TXT, or CSV file.', 'codersly-erp' ),
             'deleted'         => __( 'Record deleted from the active list.', 'codersly-erp' ),
             'deleted-all'    => __( 'All records in this table were deleted.', 'codersly-erp' ),
             'status-updated' => __( 'Status updated successfully.', 'codersly-erp' ),
             'demo-data'      => __( 'Demo data loaded successfully. Existing records were not duplicated.', 'codersly-erp' ),
         ];
-        $message = $messages[ $status ] ?? __( 'Action completed.', 'codersly-erp' );
+
+        /**
+         * Let add-ons contribute status messages without shipping their
+         * feature-specific copy or implementation inside the Free plugin.
+         *
+         * @param array<string,string> $messages Status message map.
+         */
+        $messages = apply_filters( 'codersly_erp/admin/status_messages', $messages );
+        $message  = $messages[ $status ] ?? __( 'Action completed.', 'codersly-erp' );
         echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
     }
 
@@ -219,7 +288,6 @@ final class AdminMenu {
             'follow-ups'       => 'dashicons-calendar-alt',
             'deals'            => 'dashicons-chart-line',
             'automation'       => 'dashicons-update',
-            'email-sync'       => 'dashicons-email-alt',
             'users'            => 'dashicons-groups',
             'customers'        => 'dashicons-businessperson',
             'vendors'          => 'dashicons-businessperson',
@@ -396,7 +464,7 @@ final class AdminMenu {
                 [ 'title' => sprintf( '%d %s', $this->count( 'tasks' ), __( 'Tasks', 'codersly-erp' ) ), 'description' => __( 'CRM task records.', 'codersly-erp' ), 'icon' => 'dashicons-clipboard' ],
                 [ 'title' => sprintf( '%d %s', $this->count( 'crm_followups' ), __( 'Follow-ups', 'codersly-erp' ) ), 'description' => __( 'Upcoming CRM follow-up reminders.', 'codersly-erp' ), 'icon' => 'dashicons-calendar-alt', 'url' => codersly_erp_admin_url( 'codersly-erp-crm', [ 'section' => 'follow-ups' ] ), 'button' => __( 'Open Follow-ups', 'codersly-erp' ) ],
                 [ 'title' => sprintf( '%d %s', $this->count( 'transactions' ), __( 'Transactions', 'codersly-erp' ) ), 'description' => __( 'Sales, expenses, payments, and journals.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt' ],
-                [ 'title' => sprintf( '%d %s', $this->count( 'products' ), __( 'Products', 'codersly-erp' ) ), 'description' => __( 'Products and services for your business records.', 'codersly-erp' ), 'icon' => 'dashicons-products', 'url' => codersly_erp_admin_url( 'codersly-erp-accounting', [ 'section' => 'products' ] ), 'button' => __( 'Open Products', 'codersly-erp' ) ],
+                [ 'title' => sprintf( '%d %s', $this->count( 'products' ), __( 'Products', 'codersly-erp' ) ), 'description' => __( 'Products and services for your business records.', 'codersly-erp' ), 'icon' => 'dashicons-products', 'url' => codersly_erp_admin_url( 'codersly-erp-inventory', [ 'section' => 'products' ] ), 'button' => __( 'Open Products', 'codersly-erp' ) ],
                 [ 'title' => __( 'Setup Wizard', 'codersly-erp' ), 'description' => __( 'Start with company profile, working days, currency, HRM, CRM, and accounting setup.', 'codersly-erp' ), 'icon' => 'dashicons-admin-generic', 'url' => codersly_erp_admin_url( 'codersly-erp-company', [ 'section' => 'setup-wizard' ] ), 'button' => __( 'Open Setup Wizard', 'codersly-erp' ) ],
                 [ 'title' => __( 'Demo Data', 'codersly-erp' ), 'description' => __( 'Load safe sample records to preview HRM, CRM, and accounting screens quickly.', 'codersly-erp' ), 'icon' => 'dashicons-database-add', 'url' => codersly_erp_admin_url( 'codersly-erp-tools', [ 'section' => 'demo-data' ] ), 'button' => __( 'Open Demo Data', 'codersly-erp' ) ],
                 [ 'title' => __( 'Reports Center', 'codersly-erp' ), 'description' => __( 'Open consolidated HR, CRM, and basic accounting reports.', 'codersly-erp' ), 'icon' => 'dashicons-chart-bar', 'url' => codersly_erp_admin_url( 'codersly-erp-reports' ), 'button' => __( 'Open Reports', 'codersly-erp' ) ],
@@ -606,14 +674,15 @@ final class AdminMenu {
             'crm_notes'       => [ 'page' => 'codersly-erp-crm', 'section' => 'contacts', 'sub-section' => 'notes' ],
             'crm_followups'   => [ 'page' => 'codersly-erp-crm', 'section' => 'follow-ups', 'sub-section' => 'list' ],
             'tasks'           => [ 'page' => 'codersly-erp-crm', 'section' => 'tasks' ],
-            'customers'       => [ 'page' => 'codersly-erp-accounting', 'section' => 'users', 'sub-section' => 'customers' ],
-            'vendors'         => [ 'page' => 'codersly-erp-accounting', 'section' => 'users', 'sub-section' => 'vendors' ],
+            'customers'       => [ 'page' => 'codersly-erp-accounting', 'section' => 'parties', 'sub-section' => 'customers' ],
+            'vendors'         => [ 'page' => 'codersly-erp-accounting', 'section' => 'parties', 'sub-section' => 'vendors' ],
             'transactions'    => [ 'page' => 'codersly-erp-accounting', 'section' => 'transactions' ],
-            'products'        => [ 'page' => 'codersly-erp-accounting', 'section' => 'products' ],
+            'products'        => [ 'page' => 'codersly-erp-inventory', 'section' => 'products' ],
             'leave_requests'  => [ 'page' => 'codersly-erp-hrm', 'section' => 'leave', 'sub-section' => 'requests' ],
             'leave_policies'  => [ 'page' => 'codersly-erp-hrm', 'section' => 'leave', 'sub-section' => 'policies' ],
+            'leave_entitlements' => [ 'page' => 'codersly-erp-hrm', 'section' => 'leave', 'sub-section' => 'entitlements' ],
             'holidays'        => [ 'page' => 'codersly-erp-hrm', 'section' => 'leave', 'sub-section' => 'holidays' ],
-            'employee_requests' => [ 'page' => 'codersly-erp-hrm', 'section' => 'people', 'sub-section' => 'requests' ],
+            'employee_requests' => [ 'page' => 'codersly-erp-hrm', 'section' => 'requests' ],
             'departments'     => [ 'page' => 'codersly-erp-hrm', 'section' => 'people', 'sub-section' => 'departments' ],
             'designations'    => [ 'page' => 'codersly-erp-hrm', 'section' => 'people', 'sub-section' => 'designations' ],
             'announcements'   => [ 'page' => 'codersly-erp-hrm', 'section' => 'people', 'sub-section' => 'announcements' ],
@@ -775,6 +844,9 @@ final class AdminMenu {
             $label = $field['label'] ?? $key;
             $value = $field['value'] ?? '';
             $field_id = 'hrmh-field-' . $key;
+            if ( ! empty( $field['hidden'] ) ) {
+                continue;
+            }
             $field_classes = 'hrmh-field';
             if ( 'checkbox' === $type ) {
                 $field_classes .= ' hrmh-field-checkbox';
@@ -787,9 +859,20 @@ final class AdminMenu {
                 echo '<label for="' . esc_attr( $field_id ) . '">' . esc_html( $label ) . '</label>';
             }
             if ( 'textarea' === $type ) {
-                echo '<textarea id="' . esc_attr( $field_id ) . '" name="fields[' . esc_attr( $key ) . ']" rows="3">' . esc_textarea( $value ) . '</textarea>';
+                echo '<textarea id="' . esc_attr( $field_id ) . '" name="fields[' . esc_attr( $key ) . ']" rows="3"';
+                if ( ! empty( $field['required'] ) ) {
+                    echo ' required';
+                }
+                if ( ! empty( $field['readonly'] ) ) {
+                    echo ' readonly';
+                }
+                echo '>' . esc_textarea( $value ) . '</textarea>';
             } elseif ( 'select' === $type ) {
-                echo '<select id="' . esc_attr( $field_id ) . '" name="fields[' . esc_attr( $key ) . ']">';
+                echo '<select id="' . esc_attr( $field_id ) . '" name="fields[' . esc_attr( $key ) . ']"';
+                if ( ! empty( $field['required'] ) ) {
+                    echo ' required';
+                }
+                echo '>';
                 foreach ( $field['options'] ?? [] as $option_key => $option_label ) {
                     echo '<option value="' . esc_attr( $option_key ) . '" ' . selected( (string) $value, (string) $option_key, false ) . '>' . esc_html( $option_label ) . '</option>';
                 }
@@ -804,7 +887,14 @@ final class AdminMenu {
                 echo '<span>' . esc_html( $checkbox_label ) . '</span>';
                 echo '</label>';
             } else {
-                echo '<input id="' . esc_attr( $field_id ) . '" type="' . esc_attr( $type ) . '" name="fields[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '">';
+                echo '<input id="' . esc_attr( $field_id ) . '" type="' . esc_attr( $type ) . '" name="fields[' . esc_attr( $key ) . ']" value="' . esc_attr( $value ) . '"';
+                if ( ! empty( $field['required'] ) ) {
+                    echo ' required';
+                }
+                if ( ! empty( $field['readonly'] ) ) {
+                    echo ' readonly';
+                }
+                echo '>';
             }
             if ( ! empty( $field['description'] ) ) {
                 echo '<p class="description hrmh-field-help">' . esc_html( (string) $field['description'] ) . '</p>';
@@ -848,6 +938,178 @@ final class AdminMenu {
     }
 
     /**
+     * Render Employees as a focused sidebar module.
+     *
+     * @return void
+     */
+    public function render_employees() {
+        $this->page_start( __( 'Employees', 'codersly-erp' ), 'dashicons-groups' );
+        $this->render_people();
+        $this->page_end();
+    }
+
+    /**
+     * Render Leave & Attendance as one closely-related people operations area.
+     *
+     * @return void
+     */
+    public function render_leave_attendance() {
+        $has_pro = codersly_erp_has_active_pro();
+        $section = $has_pro ? codersly_erp_current_section( 'leave' ) : 'leave';
+        $this->page_start( $has_pro ? __( 'Leave & Attendance', 'codersly-erp' ) : __( 'Leave', 'codersly-erp' ), 'dashicons-clock' );
+        if ( $has_pro ) {
+            $tabs = [ 'leave' => __( 'Leave', 'codersly-erp' ), 'attendance' => __( 'Attendance', 'codersly-erp' ) ];
+            if ( ! isset( $tabs[ $section ] ) ) { $section = 'leave'; }
+            $this->render_tabs( 'codersly-erp-leave-attendance', $tabs, $section );
+        }
+        if ( 'attendance' === $section && $has_pro ) {
+            $this->render_pro_or_placeholder( 'attendance', 'attendance', [ 'Overview', 'Records', 'Clock In / Out', 'Manual Attendance', 'Shifts', 'Roster', 'Corrections', 'Monthly Sheet', 'Settings' ] );
+        } else {
+            $this->render_leave();
+        }
+        $this->page_end();
+    }
+
+    /**
+     * Render Payroll as a focused Pro module. The Pro module supplies its own tabs.
+     *
+     * @return void
+     */
+    public function render_payroll() {
+        $this->page_start( __( 'Payroll', 'codersly-erp' ), 'dashicons-money-alt' );
+        $this->render_pro_or_placeholder( 'payroll', 'payroll', [ 'Salary Setup', 'Pay Runs', 'Payslips', 'Loans / Advances', 'Allowances / Deductions', 'Settings' ] );
+        $this->page_end();
+    }
+
+    /**
+     * Render Inventory & Purchase.
+     *
+     * Free includes the product/service catalogue. Stock control, warehouses,
+     * movements, receipts and purchasing are visible placeholders whose engine
+     * is provided only by Codersly ERP Pro.
+     *
+     * @return void
+     */
+    public function render_inventory() {
+        $section = codersly_erp_current_section( 'products' );
+        $tabs = [
+            'products'        => __( 'Products / Services', 'codersly-erp' ),
+            'stock'           => [ 'label' => __( 'Stock', 'codersly-erp' ), 'pro' => true ],
+            'warehouses'      => [ 'label' => __( 'Warehouses', 'codersly-erp' ), 'pro' => true ],
+            'stock-movements' => [ 'label' => __( 'Stock Movements', 'codersly-erp' ), 'pro' => true ],
+            'stock-transfers' => [ 'label' => __( 'Transfers', 'codersly-erp' ), 'pro' => true ],
+            'goods-receipts'  => [ 'label' => __( 'Goods Receipts', 'codersly-erp' ), 'pro' => true ],
+            'purchase-orders' => [ 'label' => __( 'Purchase Orders', 'codersly-erp' ), 'pro' => true ],
+            'low-stock'       => [ 'label' => __( 'Low Stock', 'codersly-erp' ), 'pro' => true ],
+        ];
+        if ( ! isset( $tabs[ $section ] ) ) {
+            $section = 'products';
+        }
+
+        $this->page_start( __( 'Inventory & Purchase', 'codersly-erp' ), 'dashicons-archive' );
+        $this->render_tabs( 'codersly-erp-inventory', $tabs, $section );
+
+        if ( 'products' === $section ) {
+            $this->record_form( 'products', __( 'Add Product / Service', 'codersly-erp' ), [
+                'name' => [ 'label' => __( 'Name', 'codersly-erp' ) ],
+                'category' => [ 'label' => __( 'Category', 'codersly-erp' ) ],
+                'price' => [ 'label' => __( 'Price', 'codersly-erp' ), 'type' => 'number' ],
+                'cost' => [ 'label' => __( 'Cost', 'codersly-erp' ), 'type' => 'number' ],
+                'status' => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [
+                    'active' => __( 'Active', 'codersly-erp' ),
+                    'inactive' => __( 'Inactive', 'codersly-erp' ),
+                ] ],
+            ] );
+            $this->render_table( 'products', [
+                'name' => __( 'Name', 'codersly-erp' ),
+                'category' => __( 'Category', 'codersly-erp' ),
+                'price' => __( 'Price', 'codersly-erp' ),
+                'cost' => __( 'Cost', 'codersly-erp' ),
+                'status' => __( 'Status', 'codersly-erp' ),
+            ] );
+        } elseif ( 'purchase-orders' === $section ) {
+            $this->render_pro_or_placeholder( 'accounting-pro', 'purchase-orders', [ 'Purchase Orders', 'Goods Receipts', 'Vendor Bills', 'Vendor Payments', 'Due List' ] );
+        } else {
+            $this->render_pro_or_placeholder( 'accounting-pro', 'inventory', [ 'Stock', 'Warehouses', 'Stock Movements', 'Transfers', 'Goods Receipts', 'Low Stock', 'Valuation' ] );
+        }
+        $this->page_end();
+    }
+
+    /**
+     * Render Assets as a focused Pro module.
+     *
+     * @return void
+     */
+    public function render_assets() {
+        $this->page_start( __( 'Assets', 'codersly-erp' ), 'dashicons-archive' );
+        $this->render_pro_or_placeholder( 'assets', 'assets', [ 'Asset List', 'Categories', 'Requests / Assignments', 'Returns', 'Maintenance' ] );
+        $this->page_end();
+    }
+
+    /**
+     * Render Recruitment as a focused Pro module.
+     *
+     * @return void
+     */
+    public function render_recruitment() {
+        $this->page_start( __( 'Recruitment', 'codersly-erp' ), 'dashicons-businessperson' );
+        $this->render_pro_or_placeholder( 'recruitment', 'recruitment', [ 'Jobs', 'Candidates', 'Pipeline', 'Interviews', 'Offers' ] );
+        $this->page_end();
+    }
+
+    /**
+     * Render performance and training together; these workflows are closely related.
+     *
+     * @return void
+     */
+    public function render_performance_training() {
+        $section = codersly_erp_current_section( 'performance' );
+        $tabs = [
+            'performance' => [ 'label' => __( 'Performance', 'codersly-erp' ), 'pro' => true ],
+            'training'    => [ 'label' => __( 'Training', 'codersly-erp' ), 'pro' => true ],
+        ];
+        if ( ! isset( $tabs[ $section ] ) ) {
+            $section = 'performance';
+        }
+        $this->page_start( __( 'Performance & Training', 'codersly-erp' ), 'dashicons-chart-line' );
+        $this->render_tabs( 'codersly-erp-performance-training', $tabs, $section );
+        if ( 'training' === $section ) {
+            $this->render_pro_or_placeholder( 'training', 'training', [ 'Programs', 'Sessions', 'Participants', 'Certificates', 'Feedback' ] );
+        } else {
+            $this->render_pro_or_placeholder( 'performance', 'performance', [ 'Goals / OKR', 'Reviews', 'Self Review', 'Manager Feedback', 'Rating Scale', 'Promotion Notes', 'Increment History' ] );
+        }
+        $this->page_end();
+    }
+
+    /**
+     * Render employee/portal requests and approval workflows in one inbox area.
+     *
+     * @return void
+     */
+    public function render_requests_approvals() {
+        $section = codersly_erp_current_section( 'employee-requests' );
+        $tabs = [
+            'employee-requests' => __( 'Employee Requests', 'codersly-erp' ),
+            'portal-requests'   => [ 'label' => __( 'Portal Requests', 'codersly-erp' ), 'pro' => true ],
+            'approvals'         => [ 'label' => __( 'Approvals', 'codersly-erp' ), 'pro' => true ],
+        ];
+        if ( ! isset( $tabs[ $section ] ) ) {
+            $section = 'employee-requests';
+        }
+        $this->page_start( __( 'Requests & Approvals', 'codersly-erp' ), 'dashicons-clipboard' );
+        $this->render_tabs( 'codersly-erp-frontend-portal', $tabs, $section );
+        if ( 'portal-requests' === $section ) {
+            $this->render_pro_or_placeholder( 'frontend-portal', 'frontend-portal', [ 'Requests Inbox', 'Leave Requests', 'Payslip Requests', 'Salary Certificate Requests' ] );
+        } elseif ( 'approvals' === $section ) {
+            $this->render_pro_or_placeholder( 'approvals', 'approvals', [ 'Inbox', 'Leave', 'Attendance Corrections', 'Reimbursements', 'Assets', 'Documents', 'Offers', 'Workflow Builder' ] );
+        } else {
+            $this->record_form( 'employee_requests', __( 'Add Employee Request', 'codersly-erp' ), [ 'employee' => [ 'label' => __( 'Employee', 'codersly-erp' ) ], 'request_type' => [ 'label' => __( 'Request Type', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'profile-update' => __( 'Profile Update', 'codersly-erp' ), 'document-update' => __( 'Document Update', 'codersly-erp' ), 'general' => __( 'General Request', 'codersly-erp' ) ] ], 'status' => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'pending' => __( 'Pending', 'codersly-erp' ), 'approved' => __( 'Approved', 'codersly-erp' ), 'rejected' => __( 'Rejected', 'codersly-erp' ) ] ], 'message' => [ 'label' => __( 'Message', 'codersly-erp' ), 'type' => 'textarea' ] ] );
+            $this->render_table( 'employee_requests', [ 'employee' => __( 'Employee', 'codersly-erp' ), 'request_type' => __( 'Type', 'codersly-erp' ), 'status' => __( 'Status', 'codersly-erp' ), 'message' => __( 'Message', 'codersly-erp' ) ] );
+        }
+        $this->page_end();
+    }
+
+    /**
      * Render HRM.
      *
      * @return void
@@ -858,15 +1120,15 @@ final class AdminMenu {
             'overview'    => __( 'Overview', 'codersly-erp' ),
             'people'      => __( 'People', 'codersly-erp' ),
             'leave'       => __( 'Leave', 'codersly-erp' ),
-            'payroll'     => [ 'label' => __( 'Payroll', 'codersly-erp' ), 'pro' => true ],
+            'requests'    => __( 'Requests', 'codersly-erp' ),
             'attendance'  => [ 'label' => __( 'Attendance', 'codersly-erp' ), 'pro' => true ],
-            'assets'      => [ 'label' => __( 'Assets', 'codersly-erp' ), 'pro' => true ],
+            'payroll'     => [ 'label' => __( 'Payroll', 'codersly-erp' ), 'pro' => true ],
             'recruitment' => [ 'label' => __( 'Recruitment', 'codersly-erp' ), 'pro' => true ],
+            'assets'      => [ 'label' => __( 'Assets', 'codersly-erp' ), 'pro' => true ],
             'documents'   => [ 'label' => __( 'Documents', 'codersly-erp' ), 'pro' => true ],
-            'training'    => [ 'label' => __( 'Training', 'codersly-erp' ), 'pro' => true ],
             'performance' => [ 'label' => __( 'Performance', 'codersly-erp' ), 'pro' => true ],
+            'training'    => [ 'label' => __( 'Training', 'codersly-erp' ), 'pro' => true ],
             'approvals'   => [ 'label' => __( 'Approvals', 'codersly-erp' ), 'pro' => true ],
-            'reports'     => __( 'Reports', 'codersly-erp' ),
         ];
         if ( ! isset( $tabs[ $section ] ) ) {
             $section = 'overview';
@@ -907,6 +1169,41 @@ final class AdminMenu {
     }
 
     /**
+     * Render Free employee requests inside HRM.
+     *
+     * Advanced portal requests and multi-step approval workflows are Pro-only
+     * and are intentionally not implemented in the Free package.
+     *
+     * @return void
+     */
+    private function render_basic_employee_requests() {
+        echo '<h2>' . esc_html__( 'Employee Requests', 'codersly-erp' ) . '</h2>';
+        $this->record_form( 'employee_requests', __( 'Add Employee Request', 'codersly-erp' ), [
+            'employee' => [ 'label' => __( 'Employee', 'codersly-erp' ) ],
+            'request_type' => [ 'label' => __( 'Request Type', 'codersly-erp' ), 'type' => 'select', 'options' => [
+                'profile-update' => __( 'Profile Update', 'codersly-erp' ),
+                'document-update' => __( 'Document Update', 'codersly-erp' ),
+                'general' => __( 'General Request', 'codersly-erp' ),
+            ] ],
+            'status' => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [
+                'pending' => __( 'Pending', 'codersly-erp' ),
+                'approved' => __( 'Approved', 'codersly-erp' ),
+                'rejected' => __( 'Rejected', 'codersly-erp' ),
+            ] ],
+            'message' => [ 'label' => __( 'Message', 'codersly-erp' ), 'type' => 'textarea' ],
+        ] );
+        $this->render_table( 'employee_requests', [
+            'employee' => __( 'Employee', 'codersly-erp' ),
+            'request_type' => __( 'Type', 'codersly-erp' ),
+            'status' => __( 'Status', 'codersly-erp' ),
+            'message' => __( 'Message', 'codersly-erp' ),
+        ] );
+        $this->render_pro_or_placeholder( 'frontend-portal', 'frontend-portal', [
+            'Employee Dashboard', 'Leave Requests', 'Payslip Requests', 'Salary Certificate Requests', 'Portal Notifications',
+        ] );
+    }
+
+    /**
      * Render HRM section.
      *
      * @param string $section Section.
@@ -919,6 +1216,9 @@ final class AdminMenu {
                 break;
             case 'leave':
                 $this->render_leave();
+                break;
+            case 'requests':
+                $this->render_basic_employee_requests();
                 break;
             case 'reports':
                 $this->cards( [
@@ -973,14 +1273,16 @@ final class AdminMenu {
         $sub = codersly_erp_current_sub_section( 'employees' );
         $tabs = [
             'employees'     => __( 'Employees', 'codersly-erp' ),
-            'cv-import'     => __( 'Import CV', 'codersly-erp' ),
-            'requests'      => __( 'Requests', 'codersly-erp' ),
             'departments'   => __( 'Departments', 'codersly-erp' ),
             'designations'  => __( 'Designations', 'codersly-erp' ),
             'announcements' => __( 'Announcements', 'codersly-erp' ),
-            'custom-fields' => [ 'label' => __( 'Custom Fields', 'codersly-erp' ), 'pro' => true ],
-            'org-chart'     => [ 'label' => __( 'Org Chart', 'codersly-erp' ), 'pro' => true ],
         ];
+        $tabs['cv-import']     = [ 'label' => __( 'Import CV', 'codersly-erp' ), 'pro' => true ];
+        $tabs['custom-fields'] = [ 'label' => __( 'Custom Fields', 'codersly-erp' ), 'pro' => true ];
+        $tabs['org-chart']     = [ 'label' => __( 'Org Chart', 'codersly-erp' ), 'pro' => true ];
+        if ( ! isset( $tabs[ $sub ] ) ) {
+            $sub = 'employees';
+        }
         echo '<h2>' . esc_html__( 'People', 'codersly-erp' ) . '</h2>';
         $this->render_sub_tabs( 'codersly-erp-hrm', 'people', $tabs, $sub );
         switch ( $sub ) {
@@ -996,23 +1298,14 @@ final class AdminMenu {
                 $this->record_form( 'announcements', __( 'Add Announcement', 'codersly-erp' ), [ 'title' => [ 'label' => __( 'Title', 'codersly-erp' ) ], 'audience' => [ 'label' => __( 'Audience', 'codersly-erp' ) ], 'message' => [ 'label' => __( 'Message', 'codersly-erp' ), 'type' => 'textarea' ], 'status' => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'draft' => __( 'Draft', 'codersly-erp' ), 'published' => __( 'Published', 'codersly-erp' ) ] ] ] );
                 $this->render_table( 'announcements', [ 'title' => __( 'Title', 'codersly-erp' ), 'audience' => __( 'Audience', 'codersly-erp' ), 'status' => __( 'Status', 'codersly-erp' ), 'created_at' => __( 'Date', 'codersly-erp' ) ] );
                 break;
-            case 'requests':
-                $this->record_form( 'employee_requests', __( 'Add Employee Request', 'codersly-erp' ), [ 'employee' => [ 'label' => __( 'Employee', 'codersly-erp' ) ], 'request_type' => [ 'label' => __( 'Request Type', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'profile-update' => __( 'Profile Update', 'codersly-erp' ), 'document-update' => __( 'Document Update', 'codersly-erp' ), 'general' => __( 'General Request', 'codersly-erp' ) ] ], 'status' => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'pending' => __( 'Pending', 'codersly-erp' ), 'approved' => __( 'Approved', 'codersly-erp' ), 'rejected' => __( 'Rejected', 'codersly-erp' ) ] ], 'message' => [ 'label' => __( 'Message', 'codersly-erp' ), 'type' => 'textarea' ] ] );
-                $this->render_table( 'employee_requests', [ 'employee' => __( 'Employee', 'codersly-erp' ), 'request_type' => __( 'Type', 'codersly-erp' ), 'status' => __( 'Status', 'codersly-erp' ), 'message' => __( 'Message', 'codersly-erp' ) ] );
-                break;
             case 'custom-fields':
-                $this->render_pro_or_placeholder( 'custom-fields', 'custom-fields', [ 'Employee Custom Fields', 'Field Types', 'Required/Optional Rules', 'Profile Field Groups', 'Import/Export Custom Field Data', 'Unlimited Fields' ] );
+                $this->render_pro_or_placeholder( 'custom-fields', 'custom-fields', [ 'Employee Custom Fields', 'Text / Number / Date / Email / Select / Checkbox Types', 'Required/Optional Rules', 'Employee Profile Integration' ] );
                 break;
             case 'org-chart':
                 $this->render_pro_or_placeholder( 'performance', 'org-chart', [ 'Organization Chart', 'Department Tree', 'Reporting Manager Tree' ] );
                 break;
             case 'cv-import':
-                $preview_fields = get_transient( 'codersly_erp_cv_preview_' . get_current_user_id() );
-                if ( ! is_array( $preview_fields ) ) {
-                    $preview_fields = [];
-                }
-                $this->cv_import_panel();
-                $this->employee_form( codersly_erp_admin_url( 'codersly-erp-hrm', [ 'section' => 'people', 'sub-section' => 'employees' ] ), $preview_fields );
+                $this->render_pro_or_placeholder( 'cv-import', 'cv-import', [ 'PDF / DOCX / CSV Import', 'Field Mapping', 'Preview Before Save', 'Duplicate Review' ] );
                 break;
             case 'employees':
             default:
@@ -1103,6 +1396,17 @@ final class AdminMenu {
             'status'            => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'active' => __( 'Active', 'codersly-erp' ), 'inactive' => __( 'Inactive', 'codersly-erp' ), 'imported' => __( 'Imported', 'codersly-erp' ) ] ],
         ];
 
+        /**
+         * Allow add-ons to provide transient/pipeline prefill data without
+         * bundling the premium importer inside the Free plugin.
+         *
+         * @param array<string,mixed> $prefill Prefill values.
+         */
+        $prefill = apply_filters( 'codersly_erp/employee/prefill', $prefill );
+        if ( ! is_array( $prefill ) ) {
+            $prefill = [];
+        }
+
         foreach ( $prefill as $key => $value ) {
             $key = sanitize_key( $key );
             if ( isset( $fields[ $key ] ) && is_scalar( $value ) ) {
@@ -1119,42 +1423,6 @@ final class AdminMenu {
         $fields = apply_filters( 'codersly_erp/employee/form_fields', $fields, $prefill );
 
         $this->record_form( 'employees', __( 'Add Employee', 'codersly-erp' ), $fields, $redirect_to );
-    }
-
-    /**
-     * Render CV import panel on the Import CV tab.
-     *
-     * @return void
-     */
-    private function cv_import_panel() {
-        $redirect_to = codersly_erp_admin_url( 'codersly-erp-hrm', [ 'section' => 'people', 'sub-section' => 'cv-import' ] );
-        echo '<div class="hrmh-panel hrmh-cv-import-panel">';
-        echo '<div class="hrmh-cv-hero">';
-        echo '<span class="dashicons dashicons-media-document hrmh-cv-hero-icon" aria-hidden="true"></span>';
-        echo '<div><h3>' . esc_html__( 'Import CV Data', 'codersly-erp' ) . '</h3>';
-        echo '<p class="hrmh-muted">' . esc_html__( 'Read a CV into the Add Employee form for review. The file is never stored, and no employee is saved until you click Save.', 'codersly-erp' ) . '</p></div>';
-        echo '</div>';
-        echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="hrmh-form hrmh-cv-form" data-hrmh-cv-import>';
-        wp_nonce_field( 'codersly_erp_admin_action' );
-        echo '<input type="hidden" name="action" value="codersly_erp_preview_cv_redirect">';
-        echo '<input type="hidden" name="redirect_to" value="' . esc_url( $redirect_to ) . '">';
-        echo '<label class="hrmh-cv-dropzone" for="hrmh-cv-file">';
-        echo '<span class="dashicons dashicons-upload hrmh-cv-upload-icon" aria-hidden="true"></span>';
-        echo '<strong>' . esc_html__( 'Choose CV file', 'codersly-erp' ) . '</strong>';
-        echo '<span>' . esc_html__( 'PDF, DOC, DOCX, RTF, TXT, or CSV. Max 8MB.', 'codersly-erp' ) . '</span>';
-        echo '<input id="hrmh-cv-file" type="file" name="cv_file" accept=".pdf,.doc,.docx,.rtf,.txt,.csv,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/csv,application/rtf">';
-        echo '</label>';
-        echo '<div class="hrmh-cv-actions">';
-        echo '<button type="submit" class="button button-primary hrmh-read-cv-button"><span class="dashicons dashicons-search" aria-hidden="true"></span> ' . esc_html__( 'Read & Fill Employee Form', 'codersly-erp' ) . '</button>';
-        echo '<span class="hrmh-cv-secure-note"><span class="dashicons dashicons-lock" aria-hidden="true"></span> ' . esc_html__( 'Preview only - file auto-deletes after reading.', 'codersly-erp' ) . '</span>';
-        echo '</div>';
-        echo '<div class="hrmh-cv-status" role="status" aria-live="polite"></div>';
-        echo '<div class="hrmh-cv-preview-list" hidden></div>';
-        echo '<div class="hrmh-cv-format-notes">';
-        echo '<span>' . esc_html__( 'PDF text extraction uses a built-in compressed-stream reader without server shell commands.', 'codersly-erp' ) . '</span>';
-        echo '<span>' . esc_html__( 'DOCX and CSV are mapped directly; old DOC depends on server text extractor support.', 'codersly-erp' ) . '</span>';
-        echo '</div>';
-        echo '</form></div>';
     }
 
     /**
@@ -1187,7 +1455,7 @@ final class AdminMenu {
      */
     private function render_leave() {
         $sub = codersly_erp_current_sub_section( 'requests' );
-        $tabs = [ 'requests' => __( 'Requests', 'codersly-erp' ), 'entitlements' => __( 'Leave Entitlements', 'codersly-erp' ), 'holidays' => __( 'Holidays', 'codersly-erp' ), 'policies' => __( 'Policies', 'codersly-erp' ), 'calendar' => __( 'Calendar', 'codersly-erp' ), 'reports' => [ 'label' => __( 'Advanced Leave Reports', 'codersly-erp' ), 'pro' => true ] ];
+        $tabs = [ 'requests' => __( 'Requests', 'codersly-erp' ), 'entitlements' => __( 'Leave Entitlements', 'codersly-erp' ), 'holidays' => __( 'Holidays', 'codersly-erp' ), 'policies' => __( 'Policies', 'codersly-erp' ), 'calendar' => __( 'Calendar', 'codersly-erp' ) ];
         echo '<h2>' . esc_html__( 'Leave', 'codersly-erp' ) . '</h2>';
         $this->render_sub_tabs( 'codersly-erp-hrm', 'leave', $tabs, $sub );
         switch ( $sub ) {
@@ -1200,16 +1468,10 @@ final class AdminMenu {
                 $this->render_table( 'holidays', [ 'name' => __( 'Holiday', 'codersly-erp' ), 'date' => __( 'Date', 'codersly-erp' ), 'description' => __( 'Description', 'codersly-erp' ) ] );
                 break;
             case 'calendar':
-                $this->record_form( 'holidays', __( 'Add Holiday', 'codersly-erp' ), [ 'name' => [ 'label' => __( 'Holiday Name', 'codersly-erp' ) ], 'date' => [ 'label' => __( 'Date', 'codersly-erp' ), 'type' => 'date' ], 'description' => [ 'label' => __( 'Description', 'codersly-erp' ), 'type' => 'textarea' ] ] );
-                $this->render_table( 'holidays', [ 'name' => __( 'Holiday', 'codersly-erp' ), 'date' => __( 'Date', 'codersly-erp' ), 'description' => __( 'Description', 'codersly-erp' ) ] );
+                $this->render_leave_calendar();
                 break;
             case 'entitlements':
-                $this->cards( [ [ 'title' => __( 'Leave Entitlements', 'codersly-erp' ), 'description' => __( 'Free version supports basic leave policy days. Advanced accrual, carry forward, and encashment are Pro features.', 'codersly-erp' ), 'icon' => 'dashicons-calendar-alt' ] ] );
-                $this->record_form( 'leave_policies', __( 'Add Leave Policy', 'codersly-erp' ), [ 'name' => [ 'label' => __( 'Policy Name', 'codersly-erp' ) ], 'days' => [ 'label' => __( 'Allowed Days', 'codersly-erp' ), 'type' => 'number' ], 'description' => [ 'label' => __( 'Description', 'codersly-erp' ), 'type' => 'textarea' ] ] );
-                $this->render_table( 'leave_policies', [ 'name' => __( 'Policy', 'codersly-erp' ), 'days' => __( 'Days', 'codersly-erp' ), 'description' => __( 'Description', 'codersly-erp' ) ] );
-                break;
-            case 'reports':
-                $this->render_pro_or_placeholder( 'reports-pro', 'advanced-reports', [ 'Advanced Approvals', 'Department-wise Leave Analytics', 'Leave Accrual', 'Carry Forward', 'Leave Encashment', 'Half-day Leave', 'Hourly Leave', 'Leave Without Pay' ] );
+                $this->render_leave_entitlements();
                 break;
             case 'requests':
             default:
@@ -1219,21 +1481,142 @@ final class AdminMenu {
         }
     }
 
+
+    /**
+     * Render real employee leave entitlements with used and remaining balances.
+     * Free keeps manual yearly entitlement; accrual/carry-forward automation remains Pro.
+     */
+    private function render_leave_entitlements() {
+        $employees = DataStore::get_records( 'employees' );
+        $employee_options = [ '' => __( 'Select employee', 'codersly-erp' ) ];
+        foreach ( $employees as $employee ) {
+            $name = (string) ( $employee['name'] ?? '' );
+            $employee_id = (string) ( $employee['employee_id'] ?? '' );
+            if ( '' !== $name ) {
+                $employee_options[ $employee_id ? $employee_id : $name ] = $employee_id ? $employee_id . ' - ' . $name : $name;
+            }
+        }
+        $this->record_form( 'leave_entitlements', __( 'Add Leave Entitlement', 'codersly-erp' ), [
+            'employee_id'   => [ 'label' => __( 'Employee', 'codersly-erp' ), 'type' => 'select', 'options' => $employee_options, 'required' => true ],
+            'leave_type'    => [ 'label' => __( 'Leave Type', 'codersly-erp' ), 'required' => true ],
+            'year'          => [ 'label' => __( 'Year', 'codersly-erp' ), 'type' => 'number', 'value' => current_time( 'Y' ), 'required' => true ],
+            'entitled_days' => [ 'label' => __( 'Entitled Days', 'codersly-erp' ), 'type' => 'number', 'required' => true ],
+            'notes'         => [ 'label' => __( 'Notes', 'codersly-erp' ), 'type' => 'textarea' ],
+        ] );
+
+        $employee_map = [];
+        foreach ( $employees as $employee ) {
+            $employee_map[ (string) ( $employee['employee_id'] ?? '' ) ] = (string) ( $employee['name'] ?? '' );
+        }
+        $requests = DataStore::get_records( 'leave_requests' );
+        echo '<div class="hrmh-panel hrmh-table-panel"><div class="hrmh-toolbar"><strong>' . esc_html__( 'Leave Balances', 'codersly-erp' ) . '</strong></div>';
+        echo '<table class="widefat striped hrmh-table"><thead><tr><th>' . esc_html__( 'Employee', 'codersly-erp' ) . '</th><th>' . esc_html__( 'Leave Type', 'codersly-erp' ) . '</th><th>' . esc_html__( 'Year', 'codersly-erp' ) . '</th><th>' . esc_html__( 'Entitled', 'codersly-erp' ) . '</th><th>' . esc_html__( 'Used', 'codersly-erp' ) . '</th><th>' . esc_html__( 'Remaining', 'codersly-erp' ) . '</th><th>' . esc_html__( 'Actions', 'codersly-erp' ) . '</th></tr></thead><tbody>';
+        $entitlements = DataStore::get_records( 'leave_entitlements' );
+        if ( empty( $entitlements ) ) {
+            echo '<tr><td colspan="7">' . esc_html__( 'No leave entitlements found. Add a yearly entitlement for an employee.', 'codersly-erp' ) . '</td></tr>';
+        }
+        foreach ( $entitlements as $entitlement ) {
+            $employee_id = (string) ( $entitlement['employee_id'] ?? '' );
+            $employee_name = $employee_map[ $employee_id ] ?? $employee_id;
+            $leave_type = (string) ( $entitlement['leave_type'] ?? '' );
+            $year = absint( $entitlement['year'] ?? current_time( 'Y' ) );
+            $entitled = (float) ( $entitlement['entitled_days'] ?? 0 );
+            $used = 0.0;
+            foreach ( $requests as $request ) {
+                if ( 'approved' !== sanitize_key( (string) ( $request['status'] ?? '' ) ) ) { continue; }
+                $request_employee = (string) ( $request['employee_id'] ?? $request['employee'] ?? '' );
+                if ( $request_employee !== $employee_id && $request_employee !== $employee_name ) { continue; }
+                if ( strtolower( trim( (string) ( $request['leave_type'] ?? '' ) ) ) !== strtolower( trim( $leave_type ) ) ) { continue; }
+                $from = (string) ( $request['from_date'] ?? '' );
+                $to   = (string) ( $request['to_date'] ?? '' );
+                if ( ! $from || (int) substr( $from, 0, 4 ) !== $year ) { continue; }
+                $from_ts = strtotime( $from );
+                $to_ts   = strtotime( $to ? $to : $from );
+                if ( false !== $from_ts && false !== $to_ts && $to_ts >= $from_ts ) {
+                    $used += floor( ( $to_ts - $from_ts ) / DAY_IN_SECONDS ) + 1;
+                }
+            }
+            $remaining = max( 0, $entitled - $used );
+            $id = (string) ( $entitlement['id'] ?? '' );
+            echo '<tr><td>' . esc_html( $employee_name ) . '</td><td>' . esc_html( $leave_type ) . '</td><td>' . esc_html( (string) $year ) . '</td><td>' . esc_html( number_format_i18n( $entitled, 1 ) ) . '</td><td>' . esc_html( number_format_i18n( $used, 1 ) ) . '</td><td><strong>' . esc_html( number_format_i18n( $remaining, 1 ) ) . '</strong></td><td>';
+            if ( $id ) {
+                echo '<a class="button button-small" href="' . esc_url( $this->edit_url( 'leave_entitlements', $id ) ) . '">' . esc_html__( 'Edit', 'codersly-erp' ) . '</a> ';
+                echo '<a class="button button-small" href="' . esc_url( $this->delete_url( 'leave_entitlements', $id ) ) . '" onclick="return confirm(\'' . esc_js( __( 'Archive this entitlement?', 'codersly-erp' ) ) . '\');">' . esc_html__( 'Archive', 'codersly-erp' ) . '</a>';
+            }
+            echo '</td></tr>';
+        }
+        echo '</tbody></table></div>';
+        echo '<p class="description">' . esc_html__( 'Free calculates balances from manually assigned yearly entitlement and approved leave requests. Automated monthly accrual, carry-forward and encashment belong to Pro.', 'codersly-erp' ) . '</p>';
+    }
+
+    /** Render a real monthly calendar containing holidays and leave requests. */
+    private function render_leave_calendar() {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only calendar month filter.
+        $month = isset( $_GET['leave_month'] ) ? sanitize_text_field( wp_unslash( $_GET['leave_month'] ) ) : current_time( 'Y-m' );
+        if ( ! preg_match( '/^\d{4}-\d{2}$/', $month ) ) { $month = current_time( 'Y-m' ); }
+        $first = strtotime( $month . '-01' );
+        if ( false === $first ) { $first = current_time( 'timestamp' ); }
+        $days_in_month = (int) gmdate( 't', $first );
+        $start_weekday = (int) gmdate( 'N', $first );
+        $events = [];
+        foreach ( DataStore::get_records( 'holidays' ) as $holiday ) {
+            $date = (string) ( $holiday['date'] ?? '' );
+            if ( 0 === strpos( $date, $month . '-' ) ) {
+                $day = (int) substr( $date, 8, 2 );
+                $events[ $day ][] = 'Holiday: ' . (string) ( $holiday['name'] ?? '' );
+            }
+        }
+        foreach ( DataStore::get_records( 'leave_requests' ) as $request ) {
+            if ( 'rejected' === sanitize_key( (string) ( $request['status'] ?? '' ) ) ) { continue; }
+            $from = strtotime( (string) ( $request['from_date'] ?? '' ) );
+            $to   = strtotime( (string) ( $request['to_date'] ?? $request['from_date'] ?? '' ) );
+            if ( false === $from || false === $to ) { continue; }
+            for ( $ts = $from; $ts <= $to; $ts += DAY_IN_SECONDS ) {
+                if ( gmdate( 'Y-m', $ts ) !== $month ) { continue; }
+                $day = (int) gmdate( 'j', $ts );
+                $events[ $day ][] = sprintf( '%s: %s (%s)', (string) ( $request['leave_type'] ?? __( 'Leave', 'codersly-erp' ) ), (string) ( $request['employee'] ?? $request['employee_id'] ?? '' ), ucfirst( (string) ( $request['status'] ?? 'pending' ) ) );
+            }
+        }
+        $prev = gmdate( 'Y-m', strtotime( '-1 month', $first ) );
+        $next = gmdate( 'Y-m', strtotime( '+1 month', $first ) );
+        $base = codersly_erp_admin_url( 'codersly-erp-hrm', [ 'section' => 'leave', 'sub-section' => 'calendar' ] );
+        echo '<div class="hrmh-panel"><div class="hrmh-toolbar"><a class="button" href="' . esc_url( add_query_arg( 'leave_month', $prev, $base ) ) . '">&larr; ' . esc_html__( 'Previous', 'codersly-erp' ) . '</a><strong>' . esc_html( wp_date( 'F Y', $first ) ) . '</strong><a class="button" href="' . esc_url( add_query_arg( 'leave_month', $next, $base ) ) . '">' . esc_html__( 'Next', 'codersly-erp' ) . ' &rarr;</a></div>';
+        echo '<table class="widefat fixed hrmh-leave-calendar"><thead><tr>';
+        foreach ( [ __( 'Mon', 'codersly-erp' ), __( 'Tue', 'codersly-erp' ), __( 'Wed', 'codersly-erp' ), __( 'Thu', 'codersly-erp' ), __( 'Fri', 'codersly-erp' ), __( 'Sat', 'codersly-erp' ), __( 'Sun', 'codersly-erp' ) ] as $label ) { echo '<th>' . esc_html( $label ) . '</th>'; }
+        echo '</tr></thead><tbody><tr>';
+        $cell = 1;
+        for ( ; $cell < $start_weekday; $cell++ ) { echo '<td>&nbsp;</td>'; }
+        for ( $day = 1; $day <= $days_in_month; $day++, $cell++ ) {
+            if ( $cell > 7 ) { echo '</tr><tr>'; $cell = 1; }
+            echo '<td style="vertical-align:top;min-height:90px"><strong>' . esc_html( (string) $day ) . '</strong>';
+            foreach ( $events[ $day ] ?? [] as $event ) { echo '<div class="hrmh-muted" style="margin-top:6px">' . esc_html( $event ) . '</div>'; }
+            echo '</td>';
+        }
+        while ( $cell <= 7 ) { echo '<td>&nbsp;</td>'; $cell++; }
+        echo '</tr></tbody></table></div>';
+    }
+
     /**
      * Render CRM.
      *
      * @return void
      */
     public function render_crm() {
-        $section = codersly_erp_current_section( 'overview' );
-        $tabs = [ 'overview' => __( 'Overview', 'codersly-erp' ), 'contacts' => __( 'Contacts', 'codersly-erp' ), 'tasks' => __( 'Tasks', 'codersly-erp' ), 'follow-ups' => __( 'Follow-ups', 'codersly-erp' ), 'deals' => [ 'label' => __( 'Deals / Pipeline', 'codersly-erp' ), 'pro' => true ], 'automation' => [ 'label' => __( 'Automation', 'codersly-erp' ), 'pro' => true ], 'email-sync' => [ 'label' => __( 'Email Sync', 'codersly-erp' ), 'pro' => true ], 'reports' => __( 'Reports', 'codersly-erp' ) ];
+        $section = codersly_erp_current_section( 'contacts' );
+        $tabs = [
+            'contacts'   => __( 'Contacts & Companies', 'codersly-erp' ),
+            'tasks'      => __( 'Tasks', 'codersly-erp' ),
+            'follow-ups' => __( 'Follow-ups', 'codersly-erp' ),
+            'deals'      => [ 'label' => __( 'Deals / Pipeline', 'codersly-erp' ), 'pro' => true ],
+            'automation' => [ 'label' => __( 'Automation', 'codersly-erp' ), 'pro' => true ],
+        ];
         if ( ! isset( $tabs[ $section ] ) ) {
-            $section = 'overview';
+            $section = 'contacts';
         }
         $this->page_start( __( 'CRM', 'codersly-erp' ), 'dashicons-businessperson' );
         $this->render_tabs( 'codersly-erp-crm', $tabs, $section );
-        if ( in_array( $section, [ 'deals', 'automation', 'email-sync' ], true ) ) {
-            $map = [ 'deals' => 'crm-deals', 'automation' => 'crm-automation', 'email-sync' => 'crm-email-sync' ];
+        if ( in_array( $section, [ 'deals', 'automation' ], true ) ) {
+            $map = [ 'deals' => 'crm-deals', 'automation' => 'crm-automation' ];
             $this->render_pro_or_placeholder( $map[ $section ], $map[ $section ] );
         } elseif ( 'contacts' === $section ) {
             $this->render_crm_contacts();
@@ -1241,10 +1624,8 @@ final class AdminMenu {
             $this->render_crm_tasks();
         } elseif ( 'follow-ups' === $section ) {
             $this->render_crm_followups();
-        } elseif ( 'reports' === $section ) {
-            $this->render_crm_reports();
         } else {
-            $this->cards( [ [ 'title' => sprintf( '%d %s', $this->count( 'contacts' ), __( 'Contacts', 'codersly-erp' ) ), 'description' => __( 'Basic CRM contacts.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson' ], [ 'title' => sprintf( '%d %s', $this->count( 'crm_companies' ), __( 'Companies', 'codersly-erp' ) ), 'description' => __( 'CRM company records.', 'codersly-erp' ), 'icon' => 'dashicons-building' ], [ 'title' => sprintf( '%d %s', $this->count( 'tasks' ), __( 'Tasks', 'codersly-erp' ) ), 'description' => __( 'Task records.', 'codersly-erp' ), 'icon' => 'dashicons-clipboard' ], [ 'title' => sprintf( '%d %s', $this->count( 'crm_followups' ), __( 'Follow-ups', 'codersly-erp' ) ), 'description' => __( 'Basic CRM follow-up reminders.', 'codersly-erp' ), 'icon' => 'dashicons-calendar-alt' ] ] );
+            $this->render_crm_contacts();
         }
         $this->page_end();
     }
@@ -1261,10 +1642,9 @@ final class AdminMenu {
             'companies'  => __( 'Companies', 'codersly-erp' ),
             'groups'     => __( 'Contact Groups', 'codersly-erp' ),
             'notes'      => __( 'Notes', 'codersly-erp' ),
-            'import'     => __( 'Import Contacts', 'codersly-erp' ),
-            'export'     => __( 'Export Contacts', 'codersly-erp' ),
-            'pro-fields' => [ 'label' => __( 'Advanced Fields', 'codersly-erp' ), 'pro' => true ],
         ];
+        $tabs['pro-fields'] = [ 'label' => __( 'Advanced Fields', 'codersly-erp' ), 'pro' => true ];
+        if ( ! isset( $tabs[ $sub ] ) ) { $sub = 'people'; }
         $this->render_sub_tabs( 'codersly-erp-crm', 'contacts', $tabs, $sub );
         switch ( $sub ) {
             case 'companies':
@@ -1303,8 +1683,7 @@ final class AdminMenu {
     private function render_crm_followups() {
         $sub = codersly_erp_current_sub_section( 'list' );
         $tabs = [
-            'list'       => __( 'Follow-up List', 'codersly-erp' ),
-            'automation' => [ 'label' => __( 'Automation Pro', 'codersly-erp' ), 'pro' => true ],
+            'list' => __( 'Follow-up List', 'codersly-erp' ),
         ];
         if ( ! isset( $tabs[ $sub ] ) ) {
             $sub = 'list';
@@ -1352,7 +1731,7 @@ final class AdminMenu {
         $tabs = [ 'basic' => __( 'Basic Reports', 'codersly-erp' ), 'pro' => [ 'label' => __( 'Advanced Reports', 'codersly-erp' ), 'pro' => true ] ];
         $this->render_sub_tabs( 'codersly-erp-crm', 'reports', $tabs, $sub );
         if ( 'pro' === $sub ) {
-            $this->render_pro_or_placeholder( 'crm-pro', 'crm-reports', [ 'Deal Report', 'Pipeline Report', 'Conversion Report', 'Email Report', 'Automation Report', 'Advanced CRM Analytics' ] );
+            $this->render_pro_or_placeholder( 'crm-pro', 'crm-reports', [ 'Deal Report', 'Pipeline Report', 'Conversion Report', 'Automation Report', 'Advanced CRM Analytics' ] );
             return;
         }
         $this->cards( [ [ 'title' => __( 'Contact Report', 'codersly-erp' ), 'description' => sprintf( '%d contacts.', $this->count( 'contacts' ) ), 'icon' => 'dashicons-businessperson' ], [ 'title' => __( 'Company Report', 'codersly-erp' ), 'description' => sprintf( '%d companies.', $this->count( 'crm_companies' ) ), 'icon' => 'dashicons-building' ], [ 'title' => __( 'Task Report', 'codersly-erp' ), 'description' => sprintf( '%d tasks.', $this->count( 'tasks' ) ), 'icon' => 'dashicons-clipboard' ], [ 'title' => __( 'Follow-up Report', 'codersly-erp' ), 'description' => sprintf( '%d follow-ups.', $this->count( 'crm_followups' ) ), 'icon' => 'dashicons-calendar-alt' ] ] );
@@ -1400,7 +1779,6 @@ final class AdminMenu {
             'products'  => [ 'label' => __( 'Products Sync', 'codersly-erp' ), 'pro' => true ],
             'inventory' => [ 'label' => __( 'Inventory Sync', 'codersly-erp' ), 'pro' => true ],
             'mapping'   => [ 'label' => __( 'Accounting Mapping', 'codersly-erp' ), 'pro' => true ],
-            'reports'   => [ 'label' => __( 'Sales Reports', 'codersly-erp' ), 'pro' => true ],
             'logs'      => [ 'label' => __( 'Sync Logs', 'codersly-erp' ), 'pro' => true ],
         ];
     }
@@ -1518,33 +1896,46 @@ final class AdminMenu {
      * @return void
      */
     public function render_accounting() {
-        $section = codersly_erp_current_section( 'dashboard' );
+        $section = codersly_erp_current_section( 'overview' );
         $tabs = [
-            'dashboard'       => __( 'Dashboard', 'codersly-erp' ),
-            'users'           => __( 'Users', 'codersly-erp' ),
+            'overview'        => __( 'Overview', 'codersly-erp' ),
+            'parties'         => __( 'Customers & Vendors', 'codersly-erp' ),
             'transactions'    => __( 'Transactions', 'codersly-erp' ),
-            'products'        => __( 'Products', 'codersly-erp' ),
+            'sales'           => [ 'label' => __( 'Sales & Invoices', 'codersly-erp' ), 'pro' => true ],
+            'bills'           => [ 'label' => __( 'Purchases & Bills', 'codersly-erp' ), 'pro' => true ],
             'banking'         => [ 'label' => __( 'Banking', 'codersly-erp' ), 'pro' => true ],
-            'tax-vat'         => [ 'label' => __( 'Tax', 'codersly-erp' ), 'pro' => true ],
+            'books'           => [ 'label' => __( 'Books & Statements', 'codersly-erp' ), 'pro' => true ],
+            'tax-vat'         => [ 'label' => __( 'Tax / VAT', 'codersly-erp' ), 'pro' => true ],
             'reimbursements'  => [ 'label' => __( 'Reimbursements', 'codersly-erp' ), 'pro' => true ],
-            'inventory'       => [ 'label' => __( 'Inventory', 'codersly-erp' ), 'pro' => true ],
-            'purchase-orders' => [ 'label' => __( 'Purchase Orders', 'codersly-erp' ), 'pro' => true ],
-            'woocommerce'     => [ 'label' => __( 'WooCommerce', 'codersly-erp' ), 'pro' => true ],
-            'reports'         => __( 'Reports', 'codersly-erp' ),
             'settings'        => __( 'Settings', 'codersly-erp' ),
         ];
+        if ( ! isset( $tabs[ $section ] ) ) {
+            $section = 'overview';
+        }
         $this->page_start( __( 'Accounting', 'codersly-erp' ), 'dashicons-money-alt' );
         $this->render_tabs( 'codersly-erp-accounting', $tabs, $section );
-        if ( in_array( $section, [ 'reimbursements', 'inventory', 'purchase-orders', 'woocommerce', 'banking', 'tax-vat' ], true ) ) {
-            if ( 'woocommerce' === $section ) {
-                $this->render_pro_or_placeholder( 'woocommerce', 'woocommerce-integration', [ 'Overview', 'Settings', 'Orders Sync', 'Customers Sync', 'Products Sync', 'Inventory Sync', 'Sales Reports', 'Sync Logs', 'HPOS Compatible Sync' ] );
-            } else {
-                $pro_map = [ 'banking' => 'banking', 'tax-vat' => 'tax-vat', 'reimbursements' => 'reimbursements', 'inventory' => 'inventory', 'purchase-orders' => 'purchase-orders' ];
-                $this->render_pro_or_placeholder( 'accounting-pro', $pro_map[ $section ] ?? 'inventory', [ 'Invoices', 'Estimates', 'Payments Received', 'Bank / Cash Ledger', 'Tax / VAT', 'Reimbursements', 'Inventory', 'Purchase Orders', 'Cash Flow', 'Advanced Export', 'Approval Report', 'Department-wise Accounting' ] );
-            }
-        } elseif ( 'users' === $section ) {
+
+        if ( in_array( $section, [ 'sales', 'bills', 'banking', 'books', 'tax-vat', 'reimbursements' ], true ) ) {
+            $features = [
+                'sales'          => 'invoices',
+                'bills'          => 'bills',
+                'banking'        => 'banking',
+                'books'          => 'accounting-books',
+                'tax-vat'        => 'tax-vat',
+                'reimbursements' => 'reimbursements',
+            ];
+            $feature_tabs = [
+                'sales'          => [ 'Invoices', 'Quotes', 'Payments Received', 'Due List' ],
+                'bills'          => [ 'Bills', 'Vendor Payments', 'Due List' ],
+                'banking'        => [ 'Bank Accounts', 'Transfers', 'Reconciliation' ],
+                'books'          => [ 'Chart of Accounts', 'Journal Entries', 'General Ledger', 'Trial Balance', 'Profit & Loss', 'Balance Sheet', 'Cash Flow' ],
+                'tax-vat'        => [ 'Tax / VAT', 'Tax Mapping', 'Tax Summary' ],
+                'reimbursements' => [ 'Requests', 'Approvals', 'Payments', 'Categories', 'Reports' ],
+            ];
+            $this->render_pro_or_placeholder( 'accounting-pro', $features[ $section ], $feature_tabs[ $section ] );
+        } elseif ( 'parties' === $section ) {
             $sub = codersly_erp_current_sub_section( 'customers' );
-            $this->render_sub_tabs( 'codersly-erp-accounting', 'users', [ 'customers' => __( 'Customers', 'codersly-erp' ), 'vendors' => __( 'Vendors', 'codersly-erp' ) ], $sub );
+            $this->render_sub_tabs( 'codersly-erp-accounting', 'parties', [ 'customers' => __( 'Customers', 'codersly-erp' ), 'vendors' => __( 'Vendors', 'codersly-erp' ) ], $sub );
             if ( 'vendors' === $sub ) {
                 $this->record_form( 'vendors', __( 'Add Vendor', 'codersly-erp' ), [ 'name' => [ 'label' => __( 'Vendor Name', 'codersly-erp' ) ], 'email' => [ 'label' => __( 'Email', 'codersly-erp' ), 'type' => 'email' ], 'phone' => [ 'label' => __( 'Phone', 'codersly-erp' ) ], 'address' => [ 'label' => __( 'Address', 'codersly-erp' ), 'type' => 'textarea' ] ] );
                 $this->render_table( 'vendors', [ 'name' => __( 'Vendor', 'codersly-erp' ), 'email' => __( 'Email', 'codersly-erp' ), 'phone' => __( 'Phone', 'codersly-erp' ) ] );
@@ -1555,21 +1946,15 @@ final class AdminMenu {
         } elseif ( 'transactions' === $section ) {
             $this->record_form( 'transactions', __( 'Add Transaction', 'codersly-erp' ), [ 'type' => [ 'label' => __( 'Type', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'sale' => __( 'Sale', 'codersly-erp' ), 'expense' => __( 'Expense', 'codersly-erp' ), 'payment' => __( 'Payment', 'codersly-erp' ), 'journal' => __( 'Journal Entry', 'codersly-erp' ) ] ], 'title' => [ 'label' => __( 'Title', 'codersly-erp' ) ], 'amount' => [ 'label' => __( 'Amount', 'codersly-erp' ), 'type' => 'number' ], 'date' => [ 'label' => __( 'Date', 'codersly-erp' ), 'type' => 'date' ], 'status' => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'draft' => __( 'Draft', 'codersly-erp' ), 'completed' => __( 'Completed', 'codersly-erp' ) ] ] ] );
             $this->render_table( 'transactions', [ 'type' => __( 'Type', 'codersly-erp' ), 'title' => __( 'Title', 'codersly-erp' ), 'amount' => __( 'Amount', 'codersly-erp' ), 'date' => __( 'Date', 'codersly-erp' ), 'status' => __( 'Status', 'codersly-erp' ) ] );
-        } elseif ( 'products' === $section ) {
-            $this->record_form( 'products', __( 'Add Product / Service', 'codersly-erp' ), [ 'name' => [ 'label' => __( 'Name', 'codersly-erp' ) ], 'category' => [ 'label' => __( 'Category', 'codersly-erp' ) ], 'price' => [ 'label' => __( 'Price', 'codersly-erp' ), 'type' => 'number' ], 'cost' => [ 'label' => __( 'Cost', 'codersly-erp' ), 'type' => 'number' ], 'status' => [ 'label' => __( 'Status', 'codersly-erp' ), 'type' => 'select', 'options' => [ 'active' => __( 'Active', 'codersly-erp' ), 'inactive' => __( 'Inactive', 'codersly-erp' ) ] ] ] );
-            $this->render_table( 'products', [ 'name' => __( 'Name', 'codersly-erp' ), 'category' => __( 'Category', 'codersly-erp' ), 'price' => __( 'Price', 'codersly-erp' ), 'cost' => __( 'Cost', 'codersly-erp' ), 'status' => __( 'Status', 'codersly-erp' ) ] );
-        } elseif ( 'reports' === $section ) {
-            $sub = codersly_erp_current_sub_section( 'basic' );
-            $this->render_sub_tabs( 'codersly-erp-accounting', 'reports', [ 'basic' => __( 'Basic Reports', 'codersly-erp' ), 'pro' => [ 'label' => __( 'Advanced Reports', 'codersly-erp' ), 'pro' => true ] ], $sub );
-            if ( 'pro' === $sub ) {
-                $this->render_pro_or_placeholder( 'accounting-pro', 'advanced-reports', [ 'Cash Flow', 'Inventory Report', 'Reimbursement Report', 'Purchase Order Report', 'Advanced Export', 'Approval Report' ] );
-            } else {
-                $this->render_basic_accounting_summary();
-            }
         } elseif ( 'settings' === $section ) {
             $this->settings_form( 'accounting_settings', __( 'Accounting Settings', 'codersly-erp' ), [ 'currency' => [ 'label' => __( 'Currency', 'codersly-erp' ), 'value' => 'BDT' ], 'fiscal_year_start' => [ 'label' => __( 'Fiscal Year Start', 'codersly-erp' ), 'value' => 'January' ] ] );
         } else {
-            $this->cards( [ [ 'title' => sprintf( '%d %s', $this->count( 'customers' ), __( 'Customers', 'codersly-erp' ) ), 'description' => __( 'Saved customers.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson' ], [ 'title' => sprintf( '%d %s', $this->count( 'vendors' ), __( 'Vendors', 'codersly-erp' ) ), 'description' => __( 'Saved vendors.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson' ], [ 'title' => sprintf( '%d %s', $this->count( 'transactions' ), __( 'Transactions', 'codersly-erp' ) ), 'description' => __( 'Saved transactions.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt' ], [ 'title' => sprintf( '%d %s', $this->count( 'products' ), __( 'Products', 'codersly-erp' ) ), 'description' => __( 'Saved products/services.', 'codersly-erp' ), 'icon' => 'dashicons-products' ] ] );
+            $this->render_basic_accounting_summary();
+            $this->cards( [
+                [ 'title' => sprintf( '%d %s', $this->count( 'customers' ), __( 'Customers', 'codersly-erp' ) ), 'description' => __( 'Saved customers.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson' ],
+                [ 'title' => sprintf( '%d %s', $this->count( 'vendors' ), __( 'Vendors', 'codersly-erp' ) ), 'description' => __( 'Saved vendors.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson' ],
+                [ 'title' => sprintf( '%d %s', $this->count( 'transactions' ), __( 'Transactions', 'codersly-erp' ) ), 'description' => __( 'Saved transactions.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt' ],
+            ] );
         }
         $this->page_end();
     }
@@ -1616,82 +2001,58 @@ final class AdminMenu {
      * @return void
      */
     public function render_reports() {
-        $section = codersly_erp_current_section( 'overview' );
+        $section = codersly_erp_current_section( 'hr' );
         $tabs = [
-            'overview'   => __( 'Overview', 'codersly-erp' ),
-            'hr'         => __( 'HR', 'codersly-erp' ),
-            'crm'        => __( 'CRM', 'codersly-erp' ),
-            'accounting' => __( 'Accounts', 'codersly-erp' ),
-            'export'     => [ 'label' => __( 'Export', 'codersly-erp' ), 'pro' => true ],
+            'hr'          => __( 'HR', 'codersly-erp' ),
+            'crm'         => __( 'CRM', 'codersly-erp' ),
+            'accounting'  => __( 'Accounting', 'codersly-erp' ),
+            'attendance'  => [ 'label' => __( 'Attendance', 'codersly-erp' ), 'pro' => true ],
+            'payroll'     => [ 'label' => __( 'Payroll', 'codersly-erp' ), 'pro' => true ],
+            'inventory'   => [ 'label' => __( 'Inventory', 'codersly-erp' ), 'pro' => true ],
+            'assets'      => [ 'label' => __( 'Assets', 'codersly-erp' ), 'pro' => true ],
+            'recruitment' => [ 'label' => __( 'Recruitment', 'codersly-erp' ), 'pro' => true ],
+            'documents'   => [ 'label' => __( 'Documents', 'codersly-erp' ), 'pro' => true ],
+            'training'    => [ 'label' => __( 'Training', 'codersly-erp' ), 'pro' => true ],
+            'performance' => [ 'label' => __( 'Performance', 'codersly-erp' ), 'pro' => true ],
+            'approvals'   => [ 'label' => __( 'Approvals', 'codersly-erp' ), 'pro' => true ],
+            'woocommerce' => [ 'label' => __( 'WooCommerce', 'codersly-erp' ), 'pro' => true ],
+            'export'      => [ 'label' => __( 'Export / PDF', 'codersly-erp' ), 'pro' => true ],
         ];
         if ( ! isset( $tabs[ $section ] ) ) {
-            $section = 'overview';
+            $section = 'hr';
         }
 
         $this->page_start( __( 'Reports', 'codersly-erp' ), 'dashicons-chart-bar' );
         $this->render_tabs( 'codersly-erp-reports', $tabs, $section );
 
         if ( 'hr' === $section ) {
-            echo '<div class="hrmh-section-hero"><span class="dashicons dashicons-groups"></span><div><h2>' . esc_html__( 'HR Reports', 'codersly-erp' ) . '</h2><p>' . esc_html__( 'Quick people, leave, attendance, payroll, and department reporting areas.', 'codersly-erp' ) . '</p></div></div>';
             $this->render_report_cards( [
-                [ 'title' => __( 'Employees', 'codersly-erp' ), 'description' => sprintf( '%d employees in your Free employee records.', $this->count( 'employees' ) ), 'icon' => 'dashicons-groups' ],
-                [ 'title' => __( 'Leave Requests', 'codersly-erp' ), 'description' => sprintf( '%d leave requests with approve/reject status.', $this->count( 'leave_requests' ) ), 'icon' => 'dashicons-calendar-alt' ],
-                [ 'title' => __( 'Departments', 'codersly-erp' ), 'description' => sprintf( '%d departments available for HR filtering.', $this->count( 'departments' ) ), 'icon' => 'dashicons-building' ],
-                [ 'title' => __( 'Attendance Reports', 'codersly-erp' ), 'description' => __( 'Daily, monthly, late, overtime, correction, and shift reports.', 'codersly-erp' ), 'icon' => 'dashicons-clock', 'pro' => true ],
-                [ 'title' => __( 'Payroll Reports', 'codersly-erp' ), 'description' => __( 'Salary sheet, pay run, deduction, allowance, loan, and payslip reports.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt', 'pro' => true ],
-                [ 'title' => __( 'Performance Reports', 'codersly-erp' ), 'description' => __( 'Goal, review, promotion, increment, rating, and manager feedback reports.', 'codersly-erp' ), 'icon' => 'dashicons-chart-line', 'pro' => true ],
+                [ 'title' => __( 'Employees', 'codersly-erp' ), 'description' => sprintf( '%d employees.', $this->count( 'employees' ) ), 'icon' => 'dashicons-groups' ],
+                [ 'title' => __( 'Departments', 'codersly-erp' ), 'description' => sprintf( '%d departments.', $this->count( 'departments' ) ), 'icon' => 'dashicons-building' ],
+                [ 'title' => __( 'Leave Requests', 'codersly-erp' ), 'description' => sprintf( '%d leave requests.', $this->count( 'leave_requests' ) ), 'icon' => 'dashicons-calendar-alt' ],
+                [ 'title' => __( 'Activity Log', 'codersly-erp' ), 'description' => sprintf( '%d recent core activity entries.', $this->count( 'activity_logs' ) ), 'icon' => 'dashicons-list-view' ],
             ] );
         } elseif ( 'crm' === $section ) {
-            echo '<div class="hrmh-section-hero"><span class="dashicons dashicons-businessperson"></span><div><h2>' . esc_html__( 'CRM Reports', 'codersly-erp' ) . '</h2><p>' . esc_html__( 'See customer, company, task, follow-up, deals, and automation report areas.', 'codersly-erp' ) . '</p></div></div>';
             $this->render_report_cards( [
-                [ 'title' => __( 'Contacts', 'codersly-erp' ), 'description' => sprintf( '%d contacts saved in CRM.', $this->count( 'contacts' ) ), 'icon' => 'dashicons-businessperson' ],
-                [ 'title' => __( 'Tasks', 'codersly-erp' ), 'description' => sprintf( '%d CRM tasks in your Free records.', $this->count( 'tasks' ) ), 'icon' => 'dashicons-clipboard' ],
-                [ 'title' => __( 'Follow-ups', 'codersly-erp' ), 'description' => sprintf( '%d follow-ups from the CRM Follow-ups Lite feature.', $this->count( 'crm_followups' ) ), 'icon' => 'dashicons-calendar-alt' ],
-                [ 'title' => __( 'Deals Pipeline', 'codersly-erp' ), 'description' => __( 'Deal stages, expected revenue, won/lost deals, and pipeline value.', 'codersly-erp' ), 'icon' => 'dashicons-chart-line', 'pro' => true ],
-                [ 'title' => __( 'CRM Automation', 'codersly-erp' ), 'description' => __( 'Automation activity, rule performance, reminders, and customer workflow reports.', 'codersly-erp' ), 'icon' => 'dashicons-update', 'pro' => true ],
-                [ 'title' => __( 'Email & Integration', 'codersly-erp' ), 'description' => __( 'Email sync, external CRM, support tools, and integration analytics.', 'codersly-erp' ), 'icon' => 'dashicons-email-alt', 'pro' => true ],
+                [ 'title' => __( 'Contacts', 'codersly-erp' ), 'description' => sprintf( '%d contacts.', $this->count( 'contacts' ) ), 'icon' => 'dashicons-businessperson' ],
+                [ 'title' => __( 'Companies', 'codersly-erp' ), 'description' => sprintf( '%d companies.', $this->count( 'crm_companies' ) ), 'icon' => 'dashicons-building' ],
+                [ 'title' => __( 'Tasks', 'codersly-erp' ), 'description' => sprintf( '%d tasks.', $this->count( 'tasks' ) ), 'icon' => 'dashicons-clipboard' ],
+                [ 'title' => __( 'Follow-ups', 'codersly-erp' ), 'description' => sprintf( '%d follow-ups.', $this->count( 'crm_followups' ) ), 'icon' => 'dashicons-calendar-alt' ],
+                [ 'title' => __( 'Deals & Pipeline', 'codersly-erp' ), 'description' => __( 'Advanced deal and pipeline analytics are available in Pro.', 'codersly-erp' ), 'icon' => 'dashicons-chart-line', 'pro' => true ],
             ] );
         } elseif ( 'accounting' === $section ) {
-            echo '<div class="hrmh-section-hero"><span class="dashicons dashicons-money-alt"></span><div><h2>' . esc_html__( 'Accounting Reports', 'codersly-erp' ) . '</h2><p>' . esc_html__( 'Free includes a simple summary. Pro unlocks full accounting, banking, tax, inventory, and purchase reports.', 'codersly-erp' ) . '</p></div></div>';
             $this->render_basic_accounting_summary();
             $this->render_report_cards( [
-                [ 'title' => __( 'Ledger', 'codersly-erp' ), 'description' => __( 'Account-wise debit/credit ledger with balance.', 'codersly-erp' ), 'icon' => 'dashicons-list-view', 'pro' => true ],
-                [ 'title' => __( 'Trial Balance', 'codersly-erp' ), 'description' => __( 'Debit and credit balance checking for accounting accuracy.', 'codersly-erp' ), 'icon' => 'dashicons-yes-alt', 'pro' => true ],
-                [ 'title' => __( 'Balance Sheet', 'codersly-erp' ), 'description' => __( 'Assets, liabilities, equity, and business position report.', 'codersly-erp' ), 'icon' => 'dashicons-chart-area', 'pro' => true ],
-                [ 'title' => __( 'Tax / VAT Reports', 'codersly-erp' ), 'description' => __( 'Tax/VAT summary, sales tax report, and compliance reporting.', 'codersly-erp' ), 'icon' => 'dashicons-clipboard', 'pro' => true ],
-                [ 'title' => __( 'Inventory Reports', 'codersly-erp' ), 'description' => __( 'Stock, movement, product value, and low-stock reporting.', 'codersly-erp' ), 'icon' => 'dashicons-archive', 'pro' => true ],
-                [ 'title' => __( 'Purchase Reports', 'codersly-erp' ), 'description' => __( 'Purchase orders, bills, vendor payments, and due list.', 'codersly-erp' ), 'icon' => 'dashicons-cart', 'pro' => true ],
+                [ 'title' => __( 'Ledger', 'codersly-erp' ), 'description' => __( 'Account-wise ledger and balance reporting.', 'codersly-erp' ), 'icon' => 'dashicons-list-view', 'pro' => true ],
+                [ 'title' => __( 'Trial Balance', 'codersly-erp' ), 'description' => __( 'Debit and credit balance checking.', 'codersly-erp' ), 'icon' => 'dashicons-yes-alt', 'pro' => true ],
+                [ 'title' => __( 'Balance Sheet', 'codersly-erp' ), 'description' => __( 'Assets, liabilities, and equity reporting.', 'codersly-erp' ), 'icon' => 'dashicons-chart-area', 'pro' => true ],
+                [ 'title' => __( 'Tax / VAT', 'codersly-erp' ), 'description' => __( 'Tax and VAT reporting.', 'codersly-erp' ), 'icon' => 'dashicons-clipboard', 'pro' => true ],
             ] );
-        } elseif ( 'export' === $section ) {
-            if ( codersly_erp_has_active_pro() && has_action( 'codersly_erp/pro/render_module' ) ) {
-                do_action( 'codersly_erp/pro/render_module', 'reports-pro', [
-                    'page'    => 'codersly-erp-reports',
-                    'section' => 'reports',
-                    'feature' => 'advanced-export',
-                ] );
-            } else {
-                $this->render_report_cards( [
-                    [ 'title' => __( 'PDF Export', 'codersly-erp' ), 'description' => __( 'Download HR, CRM, accounting, payroll, and WooCommerce reports as PDF.', 'codersly-erp' ), 'icon' => 'dashicons-pdf', 'pro' => true ],
-                    [ 'title' => __( 'CSV Export Center', 'codersly-erp' ), 'description' => __( 'Module-wise export center with advanced filters and date ranges.', 'codersly-erp' ), 'icon' => 'dashicons-database-export', 'pro' => true ],
-                    [ 'title' => __( 'Scheduled Reports', 'codersly-erp' ), 'description' => __( 'Send daily, weekly, or monthly reports automatically by email.', 'codersly-erp' ), 'icon' => 'dashicons-clock', 'pro' => true ],
-                    [ 'title' => __( 'Audit Logs', 'codersly-erp' ), 'description' => __( 'Track create, update, delete, approval, and export activities.', 'codersly-erp' ), 'icon' => 'dashicons-shield-alt', 'pro' => true ],
-                    [ 'title' => __( 'Advanced Filters', 'codersly-erp' ), 'description' => __( 'Filter by employee, department, customer, vendor, date, status, and module.', 'codersly-erp' ), 'icon' => 'dashicons-filter', 'pro' => true ],
-                    [ 'title' => __( 'Email Templates', 'codersly-erp' ), 'description' => __( 'Customize report email templates and notification text.', 'codersly-erp' ), 'icon' => 'dashicons-email-alt', 'pro' => true ],
-                ] );
-            }
-        } else {
-            echo '<div class="hrmh-section-hero hrmh-reports-hero"><span class="dashicons dashicons-chart-bar"></span><div><h2>' . esc_html__( 'Business Reports Center', 'codersly-erp' ) . '</h2><p>' . esc_html__( 'All report areas are shown as cards. Free cards show basic summaries; Pro cards show advanced printable, exportable, and module-wise analytics.', 'codersly-erp' ) . '</p></div></div>';
-            $this->render_report_cards( [
-                [ 'title' => __( 'HR Summary', 'codersly-erp' ), 'description' => __( 'Employees, departments, designations, leave requests, and HR overview.', 'codersly-erp' ), 'icon' => 'dashicons-groups', 'url' => codersly_erp_admin_url( 'codersly-erp-reports', [ 'section' => 'hr' ] ), 'button' => __( 'Open HR', 'codersly-erp' ) ],
-                [ 'title' => __( 'CRM Summary', 'codersly-erp' ), 'description' => __( 'Contacts, companies, tasks, follow-ups, and customer activity summary.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson', 'url' => codersly_erp_admin_url( 'codersly-erp-reports', [ 'section' => 'crm' ] ), 'button' => __( 'Open CRM', 'codersly-erp' ) ],
-                [ 'title' => __( 'Accounting Summary', 'codersly-erp' ), 'description' => __( 'Income, expense, payments, transactions, and basic profit/loss.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt', 'url' => codersly_erp_admin_url( 'codersly-erp-reports', [ 'section' => 'accounting' ] ), 'button' => __( 'Open Accounts', 'codersly-erp' ) ],
-                [ 'title' => __( 'Attendance Reports', 'codersly-erp' ), 'description' => __( 'Attendance, shifts, roster, late, overtime, and correction reports.', 'codersly-erp' ), 'icon' => 'dashicons-clock', 'pro' => true ],
-                [ 'title' => __( 'Payroll Reports', 'codersly-erp' ), 'description' => __( 'Salary sheet, pay runs, payslip, allowances, deductions, and loans.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt', 'pro' => true ],
-                [ 'title' => __( 'WooCommerce Reports', 'codersly-erp' ), 'description' => __( 'Orders, customers, products, inventory sync, sales, and accounting mapping.', 'codersly-erp' ), 'icon' => 'dashicons-cart', 'pro' => true ],
-                [ 'title' => __( 'Inventory Reports', 'codersly-erp' ), 'description' => __( 'Stock movement, item value, low stock, and purchase reporting.', 'codersly-erp' ), 'icon' => 'dashicons-archive', 'pro' => true ],
-                [ 'title' => __( 'Tax / VAT Reports', 'codersly-erp' ), 'description' => __( 'Tax/VAT, sales tax, vendor tax, and compliance summaries.', 'codersly-erp' ), 'icon' => 'dashicons-clipboard', 'pro' => true ],
-                [ 'title' => __( 'Export Center', 'codersly-erp' ), 'description' => __( 'PDF, CSV, scheduled email reports, advanced filters, and audit logs.', 'codersly-erp' ), 'icon' => 'dashicons-database-export', 'pro' => true, 'url' => codersly_erp_admin_url( 'codersly-erp-reports', [ 'section' => 'export' ] ), 'button' => __( 'Preview Export', 'codersly-erp' ) ],
-            ] );
+        } elseif ( 'woocommerce' === $section ) {
+            $this->render_pro_or_placeholder( 'woocommerce', 'woocommerce-reports', [ 'Sales Reports', 'Revenue', 'Products', 'Customers' ] );
+        } elseif ( in_array( $section, [ 'attendance', 'payroll', 'inventory', 'assets', 'recruitment', 'documents', 'training', 'performance', 'approvals', 'export' ], true ) ) {
+            $feature = 'export' === $section ? 'advanced-export' : 'advanced-reports';
+            $this->render_pro_or_placeholder( 'reports-pro', $feature, [ ucfirst( $section ) . ' Reports', 'Filters', 'CSV / PDF Export', 'Scheduled Reports' ] );
         }
         $this->page_end();
     }
@@ -1755,7 +2116,7 @@ final class AdminMenu {
             [ 'title' => __( 'Accounting Pro', 'codersly-erp' ), 'description' => __( 'Invoices, quotes, payments, due list, bills, vendor payments, bank, ledger, tax/VAT.', 'codersly-erp' ), 'icon' => 'dashicons-chart-line', 'pro' => true ],
             [ 'title' => __( 'Inventory & Purchase', 'codersly-erp' ), 'description' => __( 'Inventory, purchase orders, stock reports, vendor bills, and approval reports.', 'codersly-erp' ), 'icon' => 'dashicons-archive', 'pro' => true ],
             [ 'title' => __( 'WooCommerce Sync', 'codersly-erp' ), 'description' => __( 'Orders, customers, products, inventory sync, sales reports, and accounting mapping.', 'codersly-erp' ), 'icon' => 'dashicons-cart', 'pro' => true ],
-            [ 'title' => __( 'CRM Deals & Automation', 'codersly-erp' ), 'description' => __( 'Deals pipeline, automation rules, email sync, activities, and advanced CRM reports.', 'codersly-erp' ), 'icon' => 'dashicons-update', 'pro' => true ],
+            [ 'title' => __( 'CRM Deals & Automation', 'codersly-erp' ), 'description' => __( 'Deals pipeline, executable automation rules, outbound email notifications, activities, and advanced CRM reports.', 'codersly-erp' ), 'icon' => 'dashicons-update', 'pro' => true ],
             [ 'title' => __( 'HR Operations', 'codersly-erp' ), 'description' => __( 'Assets, recruitment, documents, training, performance reviews, and approvals.', 'codersly-erp' ), 'icon' => 'dashicons-admin-users', 'pro' => true ],
             [ 'title' => __( 'Reports & Control', 'codersly-erp' ), 'description' => __( 'PDF export, scheduled reports, advanced filters, audit logs, roles, and permissions.', 'codersly-erp' ), 'icon' => 'dashicons-shield-alt', 'pro' => true ],
         ] );
@@ -1800,34 +2161,42 @@ final class AdminMenu {
     public function render_company() {
         $section = codersly_erp_current_section( 'profile' );
         $tabs = [
-            'profile'       => __( 'Profile', 'codersly-erp' ),
-            'setup-wizard'  => __( 'Setup Wizard', 'codersly-erp' ),
-            'working-days'  => __( 'Working Days', 'codersly-erp' ),
-            'fiscal-year'   => __( 'Fiscal Year & Currency', 'codersly-erp' ),
-            'documents'     => [ 'label' => __( 'Company Documents', 'codersly-erp' ), 'pro' => true ],
-            'branding'      => [ 'label' => __( 'Branding', 'codersly-erp' ), 'pro' => true ],
+            'profile'      => __( 'Profile', 'codersly-erp' ),
+            'working-days' => __( 'Working Days', 'codersly-erp' ),
+            'fiscal-year'  => __( 'Fiscal Year & Currency', 'codersly-erp' ),
+            'documents'    => [ 'label' => __( 'Company Documents', 'codersly-erp' ), 'pro' => true ],
+            'branding'     => [ 'label' => __( 'Branding', 'codersly-erp' ), 'pro' => true ],
         ];
-        if ( ! isset( $tabs[ $section ] ) ) {
+        $allowed_sections = array_merge( array_keys( $tabs ), [ 'setup-wizard' ] );
+        if ( ! in_array( $section, $allowed_sections, true ) ) {
             $section = 'profile';
         }
 
         $this->page_start( __( 'Company', 'codersly-erp' ), 'dashicons-building' );
-        $this->render_tabs( 'codersly-erp-company', $tabs, $section );
+        if ( 'setup-wizard' !== $section ) {
+            $this->render_tabs( 'codersly-erp-company', $tabs, $section );
+        }
 
         if ( 'setup-wizard' === $section ) {
+            echo '<div class="hrmh-section-hero"><span class="dashicons dashicons-admin-generic"></span><div><h2>' . esc_html__( 'Setup Checklist', 'codersly-erp' ) . '</h2><p>' . esc_html__( 'This checklist is launched from the Dashboard instead of occupying a permanent Company tab.', 'codersly-erp' ) . '</p></div></div>';
             $this->cards( [
-                [ 'title' => __( 'Step 1: Company Profile', 'codersly-erp' ), 'description' => __( 'Add company name, email, phone, website, and address.', 'codersly-erp' ), 'icon' => 'dashicons-building', 'url' => codersly_erp_admin_url( 'codersly-erp-company', [ 'section' => 'profile' ] ), 'button' => __( 'Open Profile', 'codersly-erp' ) ],
-                [ 'title' => __( 'Step 2: HR Setup', 'codersly-erp' ), 'description' => __( 'Create departments, designations, and your first employee.', 'codersly-erp' ), 'icon' => 'dashicons-groups', 'url' => codersly_erp_admin_url( 'codersly-erp-hrm', [ 'section' => 'people' ] ), 'button' => __( 'Open HRM', 'codersly-erp' ) ],
-                [ 'title' => __( 'Step 3: CRM Setup', 'codersly-erp' ), 'description' => __( 'Add contacts, companies, tasks, and basic follow-ups.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson', 'url' => codersly_erp_admin_url( 'codersly-erp-crm', [ 'section' => 'contacts' ] ), 'button' => __( 'Open CRM', 'codersly-erp' ) ],
-                [ 'title' => __( 'Step 4: Accounting Setup', 'codersly-erp' ), 'description' => __( 'Add customers, vendors, income/expense transactions, and products/services.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt', 'url' => codersly_erp_admin_url( 'codersly-erp-accounting' ), 'button' => __( 'Open Accounting', 'codersly-erp' ) ],
-                [ 'title' => __( 'Need sample data?', 'codersly-erp' ), 'description' => __( 'Load safe demo records from Tools > Demo Data to test screens quickly.', 'codersly-erp' ), 'icon' => 'dashicons-database-add', 'url' => codersly_erp_admin_url( 'codersly-erp-tools', [ 'section' => 'demo-data' ] ), 'button' => __( 'Open Demo Data', 'codersly-erp' ) ],
+                [ 'title' => __( '1. Company Profile', 'codersly-erp' ), 'description' => __( 'Add company name, email, phone, website, and address.', 'codersly-erp' ), 'icon' => 'dashicons-building', 'url' => codersly_erp_admin_url( 'codersly-erp-company', [ 'section' => 'profile' ] ), 'button' => __( 'Open Profile', 'codersly-erp' ) ],
+                [ 'title' => __( '2. Employees', 'codersly-erp' ), 'description' => __( 'Create departments, designations, and your first employee.', 'codersly-erp' ), 'icon' => 'dashicons-groups', 'url' => codersly_erp_admin_url( 'codersly-erp-hrm', [ 'sub-section' => 'employees' ] ), 'button' => __( 'Open Employees', 'codersly-erp' ) ],
+                [ 'title' => __( '3. CRM', 'codersly-erp' ), 'description' => __( 'Add contacts, companies, tasks, and follow-ups.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson', 'url' => codersly_erp_admin_url( 'codersly-erp-crm', [ 'section' => 'contacts' ] ), 'button' => __( 'Open CRM', 'codersly-erp' ) ],
+                [ 'title' => __( '4. Accounting', 'codersly-erp' ), 'description' => __( 'Add customers, vendors, and income/expense transactions.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt', 'url' => codersly_erp_admin_url( 'codersly-erp-accounting' ), 'button' => __( 'Open Accounting', 'codersly-erp' ) ],
+                [ 'title' => __( '5. Products / Services', 'codersly-erp' ), 'description' => __( 'Add the products or services used by your business.', 'codersly-erp' ), 'icon' => 'dashicons-products', 'url' => codersly_erp_admin_url( 'codersly-erp-inventory', [ 'section' => 'products' ] ), 'button' => __( 'Open Inventory', 'codersly-erp' ) ],
+                [ 'title' => __( 'Demo Data', 'codersly-erp' ), 'description' => __( 'Load safe sample records to understand the workflow quickly.', 'codersly-erp' ), 'icon' => 'dashicons-database-add', 'url' => codersly_erp_admin_url( 'codersly-erp-tools', [ 'section' => 'demo-data' ] ), 'button' => __( 'Open Demo Data', 'codersly-erp' ) ],
             ] );
         } elseif ( 'working-days' === $section ) {
             $this->settings_form( 'company_working_days', __( 'Working Days', 'codersly-erp' ), [ 'working_days' => [ 'label' => __( 'Working Days', 'codersly-erp' ), 'value' => 'Sunday-Thursday' ], 'weekend_days' => [ 'label' => __( 'Weekend Days', 'codersly-erp' ), 'value' => 'Friday-Saturday' ], 'office_start' => [ 'label' => __( 'Office Start Time', 'codersly-erp' ), 'value' => '09:00' ], 'office_end' => [ 'label' => __( 'Office End Time', 'codersly-erp' ), 'value' => '17:00' ] ] );
         } elseif ( 'fiscal-year' === $section ) {
             $this->settings_form( 'company_fiscal', __( 'Fiscal Year & Currency', 'codersly-erp' ), [ 'currency' => [ 'label' => __( 'Currency', 'codersly-erp' ), 'value' => 'BDT' ], 'currency_symbol' => [ 'label' => __( 'Currency Symbol', 'codersly-erp' ), 'value' => '৳' ], 'fiscal_year_start' => [ 'label' => __( 'Fiscal Year Start', 'codersly-erp' ), 'value' => 'July' ], 'country' => [ 'label' => __( 'Country', 'codersly-erp' ), 'value' => 'Bangladesh' ] ] );
         } elseif ( in_array( $section, [ 'documents', 'branding' ], true ) ) {
-            $this->render_pro_or_placeholder( 'documents', 'documents', [ 'Compliance Documents', 'Company Document Expiry', 'Compliance Reminders', 'White Label Branding' ] );
+            if ( 'documents' === $section ) {
+                $this->render_pro_or_placeholder( 'documents', 'documents', [ 'Company Documents', 'Expiry Reminders', 'Version History' ] );
+            } else {
+                $this->render_pro_or_placeholder( 'settings-pro', 'white-label', [ 'Logo', 'Brand Name', 'Admin Branding', 'Portal Branding' ] );
+            }
         } else {
             $this->settings_form( 'company_profile', __( 'Company Profile', 'codersly-erp' ), [ 'company_name' => [ 'label' => __( 'Company Name', 'codersly-erp' ) ], 'email' => [ 'label' => __( 'Email', 'codersly-erp' ), 'type' => 'email' ], 'phone' => [ 'label' => __( 'Phone', 'codersly-erp' ) ], 'website' => [ 'label' => __( 'Website', 'codersly-erp' ) ], 'address' => [ 'label' => __( 'Address', 'codersly-erp' ), 'type' => 'textarea' ], 'currency' => [ 'label' => __( 'Currency', 'codersly-erp' ), 'value' => 'BDT' ], 'fiscal_year' => [ 'label' => __( 'Fiscal Year', 'codersly-erp' ), 'value' => gmdate( 'Y' ) ], 'working_days' => [ 'label' => __( 'Working Days', 'codersly-erp' ), 'value' => 'Sunday-Thursday' ] ] );
         }
@@ -1840,15 +2209,15 @@ final class AdminMenu {
      * @return void
      */
     public function render_tools() {
-        $section = codersly_erp_current_section( 'overview' );
+        $section = codersly_erp_current_section( 'data' );
         $tabs = [
-            'overview'      => __( 'Overview', 'codersly-erp' ),
-            'demo-data'     => __( 'Demo Data', 'codersly-erp' ),
-            'system-info'   => __( 'System Info', 'codersly-erp' ),
-            'advanced'      => [ 'label' => __( 'Advanced Tools', 'codersly-erp' ), 'pro' => true ],
+            'data'       => __( 'Import / Export', 'codersly-erp' ),
+            'demo-data'  => __( 'Demo Data', 'codersly-erp' ),
+            'system-info'=> __( 'System Info', 'codersly-erp' ),
         ];
+        $tabs['audit-logs'] = [ 'label' => __( 'Audit Logs', 'codersly-erp' ), 'pro' => true ];
         if ( ! isset( $tabs[ $section ] ) ) {
-            $section = 'overview';
+            $section = 'data';
         }
 
         $this->page_start( __( 'Tools', 'codersly-erp' ), 'dashicons-admin-tools' );
@@ -1857,15 +2226,30 @@ final class AdminMenu {
         if ( 'demo-data' === $section ) {
             $url = wp_nonce_url( add_query_arg( [ 'action' => 'codersly_erp_load_demo_data' ], admin_url( 'admin-post.php' ) ), 'codersly_erp_load_demo_data' );
             echo '<div class="hrmh-panel"><h3>' . esc_html__( 'Load Demo Data', 'codersly-erp' ) . '</h3>';
-            echo '<p class="hrmh-muted">' . esc_html__( 'Load a small non-duplicate sample data set for employees, departments, leave, CRM contacts, follow-ups, customers, vendors, transactions, and products. Existing records are not overwritten.', 'codersly-erp' ) . '</p>';
-            echo '<p class="hrmh-actions"><a class="button button-primary" onclick="return confirm(\'' . esc_js( __( 'Load demo data? Existing records will not be duplicated.', 'codersly-erp' ) ) . '\');" href="' . esc_url( $url ) . '">' . esc_html__( 'Load Demo Data', 'codersly-erp' ) . '</a></p>';
-            echo '</div>';
+            echo '<p class="hrmh-muted">' . esc_html__( 'Load a small non-duplicate sample data set. Existing records are not overwritten.', 'codersly-erp' ) . '</p>';
+            echo '<p class="hrmh-actions"><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Load Demo Data', 'codersly-erp' ) . '</a></p></div>';
         } elseif ( 'system-info' === $section ) {
-            $this->cards( [ [ 'title' => __( 'WordPress', 'codersly-erp' ), 'description' => get_bloginfo( 'version' ), 'icon' => 'dashicons-wordpress' ], [ 'title' => __( 'PHP', 'codersly-erp' ), 'description' => PHP_VERSION, 'icon' => 'dashicons-admin-tools' ], [ 'title' => __( 'Codersly ERP', 'codersly-erp' ), 'description' => CODERSLY_ERP_VERSION, 'icon' => 'dashicons-info' ], [ 'title' => __( 'Data Preservation', 'codersly-erp' ), 'description' => __( 'Deactivation and plugin deletion do not remove Codersly ERP Free data. Single-row delete actions are soft-delete; Delete All clears the selected table.', 'codersly-erp' ), 'icon' => 'dashicons-shield-alt' ] ] );
-        } elseif ( 'advanced' === $section ) {
-            $this->render_pro_or_placeholder( 'reports-pro', 'advanced-export', [ 'Advanced Import', 'Advanced Export', 'Scheduled Export', 'PDF Export', 'Email Templates', 'Notification Rules', 'Audit Logs', 'Integration Tools' ] );
+            $database_description = __( 'Database table unavailable; check database permissions.', 'codersly-erp' );
+            if ( Database::is_ready() ) {
+                /* translators: %s: Codersly ERP operational database schema version. */
+                $database_description = sprintf( __( 'Dedicated record table active · schema %s', 'codersly-erp' ), Database::SCHEMA_VERSION );
+            }
+            $this->cards( [
+                [ 'title' => __( 'WordPress', 'codersly-erp' ), 'description' => get_bloginfo( 'version' ), 'icon' => 'dashicons-wordpress' ],
+                [ 'title' => __( 'PHP', 'codersly-erp' ), 'description' => PHP_VERSION, 'icon' => 'dashicons-admin-tools' ],
+                [ 'title' => __( 'Codersly ERP', 'codersly-erp' ), 'description' => CODERSLY_ERP_VERSION, 'icon' => 'dashicons-info' ],
+                [ 'title' => __( 'Operational Database', 'codersly-erp' ), 'description' => $database_description, 'icon' => Database::is_ready() ? 'dashicons-database' : 'dashicons-warning' ],
+                [ 'title' => __( 'Data Preservation', 'codersly-erp' ), 'description' => __( 'Deactivation and plugin deletion do not remove Codersly ERP Free business data.', 'codersly-erp' ), 'icon' => 'dashicons-shield-alt' ],
+            ] );
+        } elseif ( 'audit-logs' === $section ) {
+            $this->render_pro_or_placeholder( 'reports-pro', 'audit-logs', [ 'Create / Update / Delete Events', 'Approval Events', 'Export Events', 'User and Timestamp' ] );
         } else {
-            $this->cards( [ [ 'title' => __( 'Import / Export', 'codersly-erp' ), 'description' => __( 'Use each module import/export area for CSV records.', 'codersly-erp' ), 'icon' => 'dashicons-database-import' ], [ 'title' => __( 'Demo Data', 'codersly-erp' ), 'description' => __( 'Load a small sample data set to explore Free features quickly.', 'codersly-erp' ), 'icon' => 'dashicons-database-add', 'url' => codersly_erp_admin_url( 'codersly-erp-tools', [ 'section' => 'demo-data' ] ), 'button' => __( 'Open Demo Data', 'codersly-erp' ) ], [ 'title' => __( 'System Info', 'codersly-erp' ), 'description' => sprintf( 'WordPress %s, PHP %s, Codersly ERP %s', get_bloginfo( 'version' ), PHP_VERSION, CODERSLY_ERP_VERSION ), 'icon' => 'dashicons-info', 'url' => codersly_erp_admin_url( 'codersly-erp-tools', [ 'section' => 'system-info' ] ), 'button' => __( 'View System Info', 'codersly-erp' ) ] ] );
+            $this->cards( [
+                [ 'title' => __( 'Employees', 'codersly-erp' ), 'description' => __( 'Import and export employee records from the Employees module.', 'codersly-erp' ), 'icon' => 'dashicons-groups', 'url' => codersly_erp_admin_url( 'codersly-erp-hrm', [ 'sub-section' => 'employees' ] ), 'button' => __( 'Open Employees', 'codersly-erp' ) ],
+                [ 'title' => __( 'CRM', 'codersly-erp' ), 'description' => __( 'Import and export contacts from the CRM module.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson', 'url' => codersly_erp_admin_url( 'codersly-erp-crm', [ 'section' => 'contacts', 'sub-section' => 'import' ] ), 'button' => __( 'Open CRM Import', 'codersly-erp' ) ],
+                [ 'title' => __( 'Inventory', 'codersly-erp' ), 'description' => __( 'Export product/service data from Inventory.', 'codersly-erp' ), 'icon' => 'dashicons-archive', 'url' => codersly_erp_admin_url( 'codersly-erp-inventory' ), 'button' => __( 'Open Inventory', 'codersly-erp' ) ],
+                [ 'title' => __( 'Advanced Export', 'codersly-erp' ), 'description' => __( 'Scheduled export, PDF, advanced filters, and report delivery are available in Pro.', 'codersly-erp' ), 'icon' => 'dashicons-database-export', 'pro' => true ],
+            ] );
         }
         $this->page_end();
     }
@@ -1876,9 +2260,48 @@ final class AdminMenu {
      * @return void
      */
     public function render_settings() {
+        $section = codersly_erp_current_section( 'general' );
+        $tabs = [
+            'general'       => __( 'General', 'codersly-erp' ),
+            'notifications' => __( 'Notifications', 'codersly-erp' ),
+            'permissions'   => __( 'Permissions', 'codersly-erp' ),
+            'data-privacy'  => __( 'Data & Privacy', 'codersly-erp' ),
+        ];
+        $tabs['employee-portal'] = [ 'label' => __( 'Employee Portal', 'codersly-erp' ), 'pro' => true ];
+        $tabs['integrations'] = [ 'label' => __( 'Integrations', 'codersly-erp' ), 'pro' => true ];
+        if ( ! isset( $tabs[ $section ] ) ) {
+            $section = 'general';
+        }
         $this->page_start( __( 'Settings', 'codersly-erp' ), 'dashicons-admin-settings' );
-        $this->settings_form( 'general_settings', __( 'General Settings', 'codersly-erp' ), [ 'date_format' => [ 'label' => __( 'Date Format', 'codersly-erp' ), 'value' => get_option( 'date_format' ) ], 'currency' => [ 'label' => __( 'Currency', 'codersly-erp' ), 'value' => 'BDT' ], 'enable_email_notifications' => [ 'label' => __( 'Enable Basic Email Notifications? yes/no', 'codersly-erp' ), 'value' => 'no' ], 'email_from' => [ 'label' => __( 'Email From', 'codersly-erp' ), 'type' => 'email', 'value' => get_option( 'admin_email' ) ], 'hr_manager_role' => [ 'label' => __( 'HR Manager Role Label', 'codersly-erp' ), 'value' => 'HR Manager' ], 'accountant_role' => [ 'label' => __( 'Accountant Role Label', 'codersly-erp' ), 'value' => 'Accountant' ] ] );
-        $this->render_pro_or_placeholder( 'settings-pro', 'advanced-permissions', [ 'Frontend Portal Settings', 'Notifications', 'Approval Workflows', 'White Label', 'Integrations', 'Advanced Role/Permission Matrix' ] );
+        $this->render_tabs( 'codersly-erp-settings', $tabs, $section );
+
+        if ( 'notifications' === $section ) {
+            $this->settings_form( 'general_settings', __( 'Notification Settings', 'codersly-erp' ), [ 'enable_email_notifications' => [ 'label' => __( 'Enable Basic Email Notifications? yes/no', 'codersly-erp' ), 'value' => 'no' ], 'email_from' => [ 'label' => __( 'Notification Email', 'codersly-erp' ), 'type' => 'email', 'value' => get_option( 'admin_email' ) ] ] );
+            $this->render_pro_or_placeholder( 'settings-pro', 'notifications', [ 'Notification Rules', 'Approval Notifications', 'Email Templates' ] );
+        } elseif ( 'permissions' === $section ) {
+            $this->cards( [
+                [ 'title' => __( 'ERP HR Manager', 'codersly-erp' ), 'description' => __( 'Employees, leave, attendance, payroll, assets, recruitment, approvals, reports, and exports.', 'codersly-erp' ), 'icon' => 'dashicons-groups' ],
+                [ 'title' => __( 'ERP Accountant', 'codersly-erp' ), 'description' => __( 'Accounting, inventory, reports, exports, and WooCommerce/integration access.', 'codersly-erp' ), 'icon' => 'dashicons-money-alt' ],
+                [ 'title' => __( 'ERP CRM Manager', 'codersly-erp' ), 'description' => __( 'CRM contacts, companies, tasks, follow-ups, reports, and exports.', 'codersly-erp' ), 'icon' => 'dashicons-businessperson' ],
+            ] );
+            $this->render_pro_or_placeholder( 'settings-pro', 'advanced-permissions', [ 'Custom Role Matrix', 'Per-module View / Edit / Approve / Export Rules' ] );
+        } elseif ( 'employee-portal' === $section ) {
+            $this->render_pro_or_placeholder( 'settings-pro', 'frontend-portal', [ 'Employee Dashboard', 'Login Rules', 'Portal Page', 'Employee Self-service' ] );
+        } elseif ( 'integrations' === $section ) {
+            $this->render_pro_or_placeholder( 'settings-pro', 'integrations', [ 'WooCommerce', 'Webhooks', 'External Services', 'Integration Settings' ] );
+        } elseif ( 'data-privacy' === $section ) {
+            $this->cards( [
+                [ 'title' => __( 'Data Preservation', 'codersly-erp' ), 'description' => __( 'Business data is preserved when the Free plugin is deactivated or deleted.', 'codersly-erp' ), 'icon' => 'dashicons-database' ],
+                [ 'title' => __( 'CSV Safety', 'codersly-erp' ), 'description' => __( 'CSV exports neutralize spreadsheet formulas that begin with =, +, -, or @.', 'codersly-erp' ), 'icon' => 'dashicons-shield-alt' ],
+                [ 'title' => __( 'WordPress Privacy Tools', 'codersly-erp' ), 'description' => __( 'Codersly ERP participates in WordPress personal-data Export and Erase requests for employee, contact, customer, and vendor records.', 'codersly-erp' ), 'icon' => 'dashicons-privacy' ],
+                [ 'title' => __( 'Activity Log', 'codersly-erp' ), 'description' => __( 'Core record changes are logged with user and timestamp information.', 'codersly-erp' ), 'icon' => 'dashicons-list-view' ],
+            ] );
+            $this->cards( [
+                [ 'title' => __( 'Extended Audit Logs', 'codersly-erp' ), 'description' => __( 'Detailed Pro audit history is centralized under Tools → Audit Logs.', 'codersly-erp' ), 'icon' => 'dashicons-list-view', 'url' => codersly_erp_admin_url( 'codersly-erp-tools', [ 'section' => 'audit-logs' ] ), 'button' => __( 'Open Audit Logs', 'codersly-erp' ), 'pro' => true ],
+            ] );
+        } else {
+            $this->settings_form( 'general_settings', __( 'General Settings', 'codersly-erp' ), [ 'date_format' => [ 'label' => __( 'Date Format', 'codersly-erp' ), 'value' => get_option( 'date_format' ) ], 'currency' => [ 'label' => __( 'Currency', 'codersly-erp' ), 'value' => 'BDT' ], 'email_from' => [ 'label' => __( 'Default Email', 'codersly-erp' ), 'type' => 'email', 'value' => get_option( 'admin_email' ) ] ] );
+        }
         $this->page_end();
     }
 
@@ -1888,8 +2311,6 @@ final class AdminMenu {
      * @return void
      */
     public function render_frontend_portal() {
-        $this->page_start( __( 'Employee Requests', 'codersly-erp' ), 'dashicons-clipboard' );
-        $this->render_pro_or_placeholder( 'frontend-portal', 'frontend-portal', [ 'Requests Inbox', 'Leave Requests', 'Payslip Requests', 'Salary Certificate Requests' ] );
-        $this->page_end();
+        $this->render_requests_approvals();
     }
 }

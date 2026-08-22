@@ -725,50 +725,12 @@
 }
 
 
-/* Add Employee page: form with right-side CV import panel. */
-.hrmh-add-employee-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-    gap: 18px;
-    align-items: start;
-    max-width: 1180px;
-}
-
-.hrmh-add-employee-layout .hrmh-panel {
-    max-width: none;
-}
-
-.hrmh-add-employee-side .hrmh-cv-import-panel {
-    position: sticky;
-    top: 46px;
-}
-
-.hrmh-cv-import-panel .button-secondary {
-    width: 100%;
-    justify-content: center;
-}
-
-.hrmh-cv-help {
-    margin-bottom: 0;
-    font-size: 12px;
-}
-
-@media (max-width: 960px) {
-    .hrmh-add-employee-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .hrmh-add-employee-side .hrmh-cv-import-panel {
-        position: static;
-    }
-}
-
 
 /* v1.0.1 admin space optimization: hidden add forms, slim tables, live search. */
 .hrmh-is-hidden { display: none !important; }
 .hrmh-record-form-panel { max-width: 100% !important; margin: 10px 0 14px !important; padding: 14px !important; border-color: #c3c4c7; }
 .hrmh-record-form-panel h3 { margin-bottom: 8px !important; }
-.hrmh-record-form-panel .hrmh-form-grid, .hrmh-cv-import-panel .hrmh-form-grid { gap: 10px !important; margin-top: 8px !important; }
+.hrmh-record-form-panel .hrmh-form-grid { gap: 10px !important; margin-top: 8px !important; }
 .hrmh-panel__header { margin-bottom: 8px !important; }
 .hrmh-panel__header h3 { margin: 0 !important; font-size: 15px !important; line-height: 1.2 !important; }
 .hrmh-table th { padding: 4px 6px !important; line-height: 1.12 !important; font-size: 12px !important; vertical-align: middle !important; }
@@ -776,9 +738,6 @@
 .hrmh-table-search { margin: 6px 0 8px !important; }
 .hrmh-table-search input[type="search"] { min-height: 30px !important; width: min(100%, 300px) !important; font-size: 12px !important; }
 .hrmh-table-actions .button, .hrmh-row-actions .button { min-height: 24px !important; line-height: 22px !important; padding: 0 7px !important; font-size: 12px !important; }
-.hrmh-cv-status { margin-top: 8px; font-size: 12px; line-height: 1.35; }
-.hrmh-cv-status.is-success { color: #008a20; }
-.hrmh-cv-status.is-error { color: #b32d2e; }
 
 
 /* v1.0.1 toolbar refinement: search + Add/Export left, Delete All isolated right. */
@@ -824,196 +783,6 @@
     .hrmh-table-toolbar-danger { margin-left: 0; justify-content: flex-start; }
 }
 
-/* v1.0.1 CV import refresh: cleaner preview-only reader UI. */
-.hrmh-cv-import-panel {
-    max-width: 980px !important;
-    border: 1px solid #dcdcde !important;
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
-    box-shadow: 0 1px 2px rgba(0,0,0,.04) !important;
-}
-.hrmh-cv-hero {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 14px;
-}
-.hrmh-cv-hero h3 {
-    margin: 0 0 4px !important;
-    font-size: 18px !important;
-    line-height: 1.2 !important;
-}
-.hrmh-cv-hero .hrmh-muted {
-    margin: 0 !important;
-    max-width: 720px;
-}
-.hrmh-cv-hero-icon {
-    width: 42px !important;
-    height: 42px !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: #e0f2fe;
-    color: #0369a1;
-    font-size: 24px !important;
-    line-height: 42px !important;
-    flex: 0 0 auto;
-}
-.hrmh-cv-dropzone {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    max-width: 760px;
-    padding: 16px;
-    border: 1px dashed #94a3b8;
-    border-radius: 12px;
-    background: #fff;
-    cursor: pointer;
-    box-sizing: border-box;
-}
-.hrmh-cv-dropzone:hover,
-.hrmh-cv-dropzone:focus-within {
-    border-color: #2271b1;
-    background: #f0f6fc;
-}
-.hrmh-cv-dropzone strong {
-    display: block;
-    color: #1d2327;
-    font-size: 14px;
-}
-.hrmh-cv-dropzone span:not(.dashicons) {
-    display: block;
-    margin-top: 2px;
-    color: #646970;
-    font-size: 12px;
-}
-.hrmh-cv-dropzone input[type="file"] {
-    max-width: 100% !important;
-    min-height: auto !important;
-    margin-left: auto;
-    width: auto !important;
-}
-.hrmh-cv-upload-icon {
-    width: 34px !important;
-    height: 34px !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: #f1f5f9;
-    color: #475569;
-    font-size: 20px !important;
-    line-height: 34px !important;
-    flex: 0 0 auto;
-}
-.hrmh-cv-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 12px;
-}
-.hrmh-cv-actions .hrmh-read-cv-button {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 6px;
-    min-height: 34px !important;
-    padding: 2px 14px !important;
-    font-weight: 600;
-}
-.hrmh-cv-actions .dashicons {
-    width: 16px !important;
-    height: 16px !important;
-    font-size: 16px !important;
-    line-height: 16px !important;
-}
-.hrmh-cv-secure-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: #3c434a;
-    font-size: 12px;
-}
-.hrmh-cv-status {
-    display: block;
-    max-width: 760px;
-    margin-top: 10px !important;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: #f6f7f7;
-    color: #50575e;
-}
-.hrmh-cv-status:empty {
-    display: none;
-}
-.hrmh-cv-status.is-ready {
-    display: block;
-    background: #f0f6fc;
-    color: #135e96;
-}
-.hrmh-cv-status.is-loading {
-    display: block;
-    background: #fff8e5;
-    color: #8a4b00;
-}
-.hrmh-cv-status.is-success {
-    display: block;
-    background: #edfaef;
-    color: #008a20;
-}
-.hrmh-cv-status.is-error {
-    display: block;
-    background: #fcf0f1;
-    color: #b32d2e;
-}
-.hrmh-cv-preview-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    max-width: 760px;
-    margin-top: 10px;
-}
-.hrmh-cv-preview-list[hidden] {
-    display: none !important;
-}
-.hrmh-cv-chip {
-    display: inline-flex;
-    gap: 3px;
-    align-items: center;
-    max-width: 100%;
-    padding: 4px 8px;
-    border-radius: 999px;
-    background: #eef2ff;
-    color: #1e1b4b;
-    font-size: 12px;
-    line-height: 1.25;
-}
-.hrmh-cv-format-notes {
-    display: grid;
-    gap: 4px;
-    max-width: 760px;
-    margin-top: 12px;
-    color: #646970;
-    font-size: 12px;
-}
-.hrmh-spin {
-    animation: hrmh-spin 1s linear infinite;
-}
-@keyframes hrmh-spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-@media (max-width: 782px) {
-    .hrmh-cv-dropzone {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-    .hrmh-cv-dropzone input[type="file"] {
-        margin-left: 0;
-        width: 100% !important;
-    }
-}
 
 /* employee table column balance: keep Status/Action readable. */
 .hrmh-table-employees {

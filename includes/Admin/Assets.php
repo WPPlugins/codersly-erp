@@ -55,6 +55,12 @@ final class Assets {
         $pages = [
             'codersly-erp',
             'codersly-erp-hrm',
+            'codersly-erp-leave-attendance',
+            'codersly-erp-payroll',
+            'codersly-erp-inventory',
+            'codersly-erp-assets',
+            'codersly-erp-recruitment',
+            'codersly-erp-performance-training',
             'codersly-erp-crm',
             'codersly-erp-accounting',
             'codersly-erp-woocommerce',

@@ -1,58 +1,61 @@
 === Codersly ERP ===
 Contributors: codersly
 Tags: erp, small-business, hrm, crm, accounting
-Requires at least: 6.0
-Tested up to: 7.0
+Requires at least: 6.2
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-ERP for Small Business with HRM, CRM, accounting, employees, contacts, customers, transactions, reports, WooCommerce Pro holder, and Pro placeholders.
+ERP for Small Business with focused HR, CRM, accounting, inventory, reports, role-based access, and optional Pro modules.
 
 == Description ==
 
-Codersly ERP is an ERP for Small Business plugin for WordPress. It helps small business owners, agencies, teams, and company admins manage basic HRM, CRM, and Accounting records from the WordPress admin dashboard.
+Codersly ERP is an ERP for Small Business plugin for WordPress. Version 1.0.6 keeps the sidebar compact around major ERP areas, with HR operations consolidated under a dedicated HRM menu and related HR submodules exposed as tabs.
 
-Use Codersly ERP when you need a simple small business ERP plugin inside WordPress for employee records, departments, designations, leave requests, holidays, CRM contacts, companies, notes, tasks, customers, vendors, transactions, products, reports, settings, and CSV import/export tools.
+The Free plugin includes employee management, leave, CRM, basic accounting, products/services, company setup, centralized reports, tools, settings, CSV utilities, activity logging, and a single focused Pro upgrade experience. Premium business logic stays in Codersly ERP Pro.
 
-The Free plugin includes practical admin screens for daily business management and shows clear Pro placeholders for advanced premium modules. Premium business logic is not included in the Free plugin.
+= Sidebar Structure =
 
-= Key Free Features =
+* Dashboard - direct ERP overview with setup and operational summaries
+* HRM - Overview, People, Leave, Requests, plus visible Pro placeholders for Attendance, Payroll, Recruitment, Assets, Documents, Performance, Training, and Approvals
+* People inside HRM - Employees, Departments, Designations, Announcements; Pro adds CV Import, Custom Fields, and Org Chart
+* CRM - contacts/companies, tasks, and follow-ups; Pro adds Deals/Pipeline, Automation, and Advanced Contact fields
+* Accounting - Free overview, customers/vendors, transactions, and settings; Pro adds Sales/Invoices, Purchases/Bills, Banking, Books & Statements, Tax/VAT, and Reimbursements
+* Inventory & Purchase - Free product/service catalogue; Pro adds Stock, Warehouses, Stock Movements, Transfers, Goods Receipts, Purchase Orders, Low Stock, and valuation
+* WooCommerce - visible Pro placeholder in Free; the actual order/customer/product/inventory/accounting sync engine is supplied only by Pro
+* Reports - Free HR, CRM, and Accounting summaries; Pro adds Attendance, Payroll, Inventory, Assets, Recruitment, Documents, Training, Performance, Approvals, WooCommerce, scheduled CSV, and PDF reporting
+* Company - profile, working days, fiscal year/currency; Pro adds Company Documents and Branding
+* Tools - import/export, demo data, system information; Pro adds centralized Audit Logs
+* Settings - general, notifications, permissions, data/privacy; Pro adds Employee Portal, integrations, notification rules/templates, and advanced permissions
+* Upgrade Pro / License - Free shows Upgrade Pro; Pro replaces the upgrade entry with its License screen
 
-* Admin dashboard for company management
-* Company profile with tabbed profile, setup wizard, working days, and fiscal/currency settings
-* Basic HRM overview for small business employee management
-* Employee, department, designation, announcement, profile view, search, import, and export screens
-* Leave request, approve/reject actions, holiday, policy, entitlement, calendar, and report screens
-* CRM contacts, companies, groups, notes, tasks, basic follow-ups, and reports screens
-* Accounting customers, vendors, income/expense transactions, products/services, basic profit/loss summary, reports, and settings screens
-* Tools, demo data loader, settings, CSV import/export, and Pro placeholder screens
-* WooCommerce Integration Pro placeholder for orders, customers, products, stock, sales reports, and ERP accounting sync
-* Pro placeholders without premium business logic
+= Role-based ERP Access =
 
-= HRM for Small Business =
+Version 1.0.6 adds real WordPress capabilities for ERP modules and bundled ERP HR Manager, ERP Accountant, and ERP CRM Manager roles. WordPress administrators retain full access. Module actions, exports, approvals, settings, and WooCommerce integration use the matching ERP capability instead of relying only on manage_options.
 
-Codersly ERP includes basic HRM screens for employee management, departments, designations, announcements, leave requests, holidays, leave policies, leave entitlements, leave calendar, and HRM reports.
+= Free Business Features =
 
-= CRM for Small Business =
+* Employee, department, designation, announcement, leave request, holiday, policy, entitlement/balance, and leave-calendar records
+* CRM contacts, companies, groups, notes, tasks, and follow-ups
+* Accounting customers, vendors, income/expense transactions, and basic profit/loss summary
+* Product/service records in the Products & Services workspace
+* Company profile, working days, fiscal year, and currency settings
+* Centralized reports and core activity history
+* CSV import/export with spreadsheet-formula neutralization for safer exports
+* Demo data, system information, settings, and Upgrade Pro guidance
 
-Codersly ERP includes CRM screens for contacts, companies, customer groups, notes, tasks, basic follow-ups, and CRM reports so small teams can organize customer and company information from the WordPress admin.
+= Pro Upgrade Guidance =
 
-= Accounting for Small Business =
-
-Codersly ERP includes accounting screens for customers, vendors, income/expense transactions, products or services, basic profit/loss reports, and settings. These screens are designed for simple admin-based business record management inside WordPress.
-
-= Premium Feature Placeholders =
-
-Premium placeholders include Payroll, Attendance, Assets, Recruitment, Documents, Training, Performance, Approvals, Org Chart, Employee Employee Requests, CRM Deals, CRM Automation, Email Sync, Accounting Reimbursements, Inventory, Purchase Orders, WooCommerce Integration, Advanced Reports, Audit Logs, White Label, and Integrations.
+Free keeps premium business logic out of the package. It may show Pro-labelled tabs/placeholders for Payroll, Attendance, Assets, Recruitment, Documents, Training, Performance, Approvals, Org Chart, CV Import, Custom Fields, CRM Deals and Automation, advanced Accounting, Inventory/Purchasing, WooCommerce Integration, Advanced Reports, Audit Logs, Employee Portal, White Label, and Integrations. Their execution engines, handlers, and premium assets are supplied only by Codersly ERP Pro.
 
 Upgrade to Codersly ERP Pro for premium ERP features:
 https://codersly.com/product/codersly-erp-pro-for-small-business-wordpress-plugin-license/
 
-= Who Is Codersly ERP For? =
+= Data Preservation =
 
-Codersly ERP is built for small businesses, startups, local companies, agencies, service providers, and WordPress site owners who want an admin-based ERP, HRM, CRM, and Accounting system without leaving WordPress.
+Codersly ERP Free does not delete saved business data when the plugin is deactivated or removed. Single-record archive actions are soft-delete; Delete All clears the selected collection.
 
 == Installation ==
 
@@ -77,7 +80,7 @@ No. License activation belongs to Codersly ERP Pro. The Free plugin does not cre
 
 = Does the Free plugin contain Pro business logic? =
 
-No. The Free plugin only displays upgrade placeholders for Pro features. Premium business logic is kept in Codersly ERP Pro. The WooCommerce Integration screen in the Free plugin is also only a Pro placeholder.
+No. The Free plugin contains Free business logic plus Pro placeholder metadata and generic add-on hooks. Premium execution engines, handlers, parser code, and premium assets are kept in Codersly ERP Pro. Pro-labelled tabs in Free are upgrade placeholders until the compatible Pro add-on is active.
 
 = Does the Free plugin include WooCommerce sync? =
 
@@ -85,7 +88,7 @@ No. WooCommerce order, customer, product, inventory, sales report, and accountin
 
 = Which Pro features are shown as placeholders? =
 
-The Free plugin shows placeholders for Payroll, Attendance, Assets, Recruitment, Documents, Training, Performance, Approvals, Org Chart, Employee Employee Requests, CRM Deals, CRM Automation, Email Sync, Inventory, Purchase Orders, WooCommerce Integration, Advanced Reports, Audit Logs, White Label, and Integrations.
+The Free plugin may show contextual upgrade guidance for Payroll, Attendance, Assets, Recruitment, Documents, Training, Performance, Approvals, Org Chart, Employee Requests, CRM Deals, CRM Automation, Inventory, Purchase Orders, WooCommerce Integration, Advanced Reports, Audit Logs, White Label, and outbound Webhook Integrations. These premium modules are implemented by Pro, not unlocked from hidden Free business logic.
 
 = Does Codersly ERP delete my saved data on uninstall? =
 
@@ -93,48 +96,44 @@ No. Codersly ERP Free does not delete saved HRM, CRM, Accounting, Company, or Se
 
 == Changelog ==
 
-= 1.0.5 =
-* Latest package with employee form hooks, Create User Account checkbox UI, compact employee form layout, and Pro compatibility improvements.
-
-= 1.0.8 =
-* Improved Employee Add form checkbox rendering, click behavior, and centered compact form layout.
-
-= 1.0.7 =
-* Fixed employee Create User Account checkbox UI and added clean checkbox-card rendering for admin forms.
+= 1.0.6 =
+* Fixed WordPress Plugin Check escaping and translator-comment findings in admin forms/System Info.
+* Converted operational table queries to WordPress 6.2+ identifier placeholders (`%i`) with prepared SQL; minimum WordPress is now 6.2.
+* Updated WordPress compatibility metadata to Tested up to 7.1.
+* Positioned the Codersly ERP top-level admin menu immediately after the visible WordPress Media menu using a runtime-calculated position instead of a fixed numeric menu position.
+* Reorganized the ERP sidebar around major business areas while restoring HRM as the primary human-resources menu.
+* Consolidated Employees/People, Leave, Requests, Attendance, Payroll, Recruitment, Assets, Documents, Performance, Training, and Approvals as tabs under HRM instead of separate sidebar rows.
+* Kept Pro-labelled HRM/CRM/Accounting/Inventory/WooCommerce/Reports/Company/Tools/Settings placeholders visible in Free while keeping their implementation code in Pro only.
+* Centralized reporting instead of repeating report tabs inside operational modules.
+* Moved the setup checklist out of the permanent Company tabs while keeping it accessible from Dashboard.
+* Added ERP HR Manager, ERP Accountant, and ERP CRM Manager roles with granular WordPress capabilities.
+* Applied module-specific capability checks to core record actions, approvals, exports, settings, Pro modules, and WooCommerce integration.
+* Restricted accounting settings writes to accounting-capable users and general settings to settings administrators.
+* Hardened CSV exports against spreadsheet formula injection values beginning with =, +, -, or @.
+* Kept Products / Services as the Free catalogue inside Inventory & Purchase, with Pro placeholders for warehouses, movements, transfers, receipts, purchase orders, low stock, and valuation.
+* Added a Books & Statements Accounting area for Pro Chart of Accounts, Journals, General Ledger, Trial Balance, Profit & Loss, Balance Sheet, and Cash Flow.
+* Restored Documents, Training, and Approvals to centralized Pro reporting navigation.
+* Improved Free-to-Pro focused rendering so embedded Pro screens only show tabs relevant to the selected sidebar area.
+* Added real yearly employee Leave Entitlements with approved-leave usage and remaining-balance calculations.
+* Added a month-based Leave Calendar combining holidays with pending/approved employee leave.
+* Added WordPress Personal Data Exporter/Eraser integration for ERP employee, CRM, customer, and vendor data.
+* Removed mailbox Email Sync advertising from the Free upgrade placeholders until a provider OAuth connector is implemented.
+* Moved the CV import/parser engine to the Pro add-on so premium parser logic is not shipped in Free.
+* Added dedicated indexed operational record storage with automatic migration from legacy option arrays while preserving the legacy options as rollback backups.
+* Simplified the Free sidebar while keeping premium scope discoverable as contextual Pro tabs/placeholders; Free contains no premium execution implementation.
+* Retained employee form compatibility, compact UI, and previous 1.0.x fixes in the 1.0.6 package.
 
 = 1.0.4 =
-* Added Company tabbed setup with Profile, Setup Wizard, Working Days, and Fiscal Year & Currency screens.
-* Added Demo Data loader under Tools for safe sample employees, leave, CRM, follow-ups, accounting, and products.
-* Added basic employee profile view action from the Employees table.
-* Added quick approve/reject actions for Free leave requests.
-* Added Basic CRM Follow-ups screen with contact, date, type, priority, status, and notes.
-* Added consolidated Reports menu with HR, CRM, Accounting, and Pro Export Center tabs.
-* Added computed basic accounting profit/loss summary from saved transactions.
-* Added WooCommerce Accounting Mapping Pro placeholder tab.
-* Added Upgrade Pro comparison page for clearer Free vs Pro positioning.
-* Updated default business settings for Bangladesh-friendly BDT/currency options.
+* Added Company setup, demo data, employee profile, leave approval actions, CRM follow-ups, reports, basic accounting summary, WooCommerce holders, and upgrade comparison.
 
 = 1.0.3 =
-* Added a WooCommerce Integration Pro placeholder under Accounting for premium order, customer, product, inventory, sales report, and ERP accounting sync.
-* Added module-specific dashboard, tab, placeholder, and sidebar icons; the main sidebar uses the Codersly ERP brand icon.
-* Fixed sidebar brand icon active/inactive states and replaced ecommerce-style icons outside WooCommerce screens.
-* Updated Free dashboard Pro highlights for Codersly ERP Pro 1.0.3 compatibility.
-* Kept WooCommerce sync implementation out of the Free plugin; Free screen remains a placeholder/upsell holder only.
+* Added WooCommerce Integration Pro placeholders and module-specific dashboard/sidebar icons.
 
 = 1.0.2 =
-* Shortened the readme short description to stay within the WordPress.org 150-character limit.
-* Improved readme keywords and descriptions for ERP for Small Business, small business ERP, HRM, CRM, and Accounting discovery.
-* Removed the Accounting admin helper/debug text shown above the Accounting tabs.
-* Fixed Free-to-Pro embedded admin rendering so Pro Add New/Edit screens keep native form, input, select, option, textarea, button, datalist, nonce, and hidden fields.
-* Fixed Pro dropdown fields appearing as joined text such as SelectActiveDraftFinalizedPaidClosedInactive when rendered through the Free admin shell.
-* Improved Free placeholder routing to the matching Pro HRM, CRM, Accounting, Company, Tools, Settings, Reports, and Advanced Permission screens.
-* Kept premium feature implementation out of the Free plugin; Free screens remain placeholders/upsell holders only.
-* Added compatibility for Codersly ERP Pro 1.0.2 module rendering.
+* Improved WordPress.org metadata, embedded Pro form rendering, and Free-to-Pro routing.
 
 = 1.0.1 =
-* Initial WordPress.org submission as Codersly ERP.
-* Added admin HRM, CRM, Accounting, Company, Settings, CSV import/export, and Pro placeholder screens.
-* Added nonce verification, permission checks, prefixed hooks/options/namespaces, escaped output, changelog, and POT file.
+* Initial Codersly ERP release with HRM, CRM, Accounting, Company, Settings, CSV utilities, security checks, and Pro placeholders.
 
 == Data Preservation ==
 
