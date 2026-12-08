@@ -1,10 +1,10 @@
-=== Codersly ERP ===
+=== Codersly ERP - ERP Dashboard Sales WordPress Plugin ===
 Contributors: codersly
 Tags: erp, small-business, hrm, crm, accounting
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ ERP for Small Business with focused HR, CRM, accounting, inventory, reports, rol
 
 == Description ==
 
-Codersly ERP is an ERP for Small Business plugin for WordPress. Version 1.0.6 keeps the sidebar compact around major ERP areas, with HR operations consolidated under a dedicated HRM menu and related HR submodules exposed as tabs.
+Codersly ERP is an ERP for Small Business plugin for WordPress. Version 1.0.7 keeps the sidebar compact around major ERP areas, with HR operations consolidated under a dedicated HRM menu and related HR submodules exposed as tabs.
 
 The Free plugin includes employee management, leave, CRM, basic accounting, products/services, company setup, centralized reports, tools, settings, CSV utilities, activity logging, and a single focused Pro upgrade experience. Premium business logic stays in Codersly ERP Pro.
 
@@ -53,6 +53,27 @@ Free keeps premium business logic out of the package. It may show Pro-labelled t
 Upgrade to Codersly ERP Pro for premium ERP features:
 https://codersly.com/product/codersly-erp-pro-for-small-business-wordpress-plugin-license/
 
+= No Domain or Hosting? Try HisabUp =
+
+Codersly ERP runs on your own WordPress website, which needs a domain name and hosting. If you cannot manage a domain and hosting, or do not have the resources to run and maintain a website, you can use HisabUp instead: a ready-made online accounting app from the same developer. There is nothing to install or host. Open it in your browser, sign up free, and start working.
+
+HisabUp is built for small shops. The Free plan (no credit card needed) includes:
+
+* Point of sale and sales history
+* Cash book and customer credit ledger
+* Up to 20 products and 100 credit sales
+* QR code and barcode labels
+* 12 languages (English, Bengali, Hindi, Urdu, Arabic, Indonesian, Malay, Turkish, Spanish, French, Russian, Chinese)
+* 31 currencies, including BDT, INR, PKR, USD, EUR, GBP, SAR, AED and more
+* 14 built-in calculators and converters
+* PIN data protection
+
+The Pro subscription (monthly or yearly) removes the limits and adds sales and advanced reports with CSV export, a supplier ledger, stock-in entries, void sales with stock restore, WhatsApp receipt sharing, and backup and restore.
+
+HisabUp is a separate service. It does not include the HRM and CRM modules of Codersly ERP, and it is not required to use this plugin.
+
+Visit [HisabUp](https://hisabup.com) | See [HisabUp pricing](https://hisabup.com/pricing/)
+
 = Data Preservation =
 
 Codersly ERP Free does not delete saved business data when the plugin is deactivated or removed. Single-record archive actions are soft-delete; Delete All clears the selected collection.
@@ -73,6 +94,10 @@ Yes. Codersly ERP is designed as an ERP for Small Business plugin for WordPress.
 = Can I use Codersly ERP as a small business ERP plugin in WordPress? =
 
 Yes. You can use Codersly ERP to manage basic employee, leave, CRM contact, company, customer, vendor, transaction, product, report, and settings records from the WordPress admin dashboard.
+
+= I don't have a domain or hosting. Can I still use this? =
+
+Codersly ERP is a WordPress plugin, so it needs a WordPress site. If you cannot manage a domain and hosting or run a website, you can use the hosted accounting app [HisabUp](https://hisabup.com) instead. It is free to start, with Pro subscription plans for more features. HisabUp is a separate service focused on shop billing, stock, cash book and customer credit, and it is not required to use this plugin.
 
 = Does the Free plugin include license activation? =
 
@@ -95,6 +120,10 @@ The Free plugin may show contextual upgrade guidance for Payroll, Attendance, As
 No. Codersly ERP Free does not delete saved HRM, CRM, Accounting, Company, or Settings data when the plugin is deactivated, uninstalled, or deleted. Single-record archive actions are soft-delete; Delete All clears the selected table.
 
 == Changelog ==
+
+= 1.0.7 =
+* Updated the readme title and description.
+* Added a readme section and FAQ entry introducing [HisabUp](https://hisabup.com), a ready-made hosted accounting app for users who cannot manage a domain and hosting.
 
 = 1.0.6 =
 * Fixed WordPress Plugin Check escaping and translator-comment findings in admin forms/System Info.
@@ -134,7 +163,3 @@ No. Codersly ERP Free does not delete saved HRM, CRM, Accounting, Company, or Se
 
 = 1.0.1 =
 * Initial Codersly ERP release with HRM, CRM, Accounting, Company, Settings, CSV utilities, security checks, and Pro placeholders.
-
-== Data Preservation ==
-
-Codersly ERP Free does not delete saved HRM, CRM, Accounting, Company, or Settings data when the plugin is deactivated, uninstalled, or deleted. Single-record archive actions are soft-delete; Delete All clears the selected table.

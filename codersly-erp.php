@@ -3,7 +3,7 @@
  * Plugin Name: Codersly ERP
  * Plugin URI: https://codersly.com/product/codersly-erp-for-small-business-wordpress-plugin/
  * Description: ERP for small businesses with HRM, leave, CRM, products and services, basic accounting, reports, role-based access, privacy tools, and optional Pro expansion.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Codersly
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CODERSLY_ERP_VERSION', '1.0.6' );
+define( 'CODERSLY_ERP_VERSION', '1.0.7' );
 define( 'CODERSLY_ERP_FILE', __FILE__ );
 define( 'CODERSLY_ERP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CODERSLY_ERP_URL', plugin_dir_url( __FILE__ ) );
